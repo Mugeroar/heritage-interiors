@@ -5,12 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin Dashboard | Heritage Interiors</title>
   
-  <!-- Firebase SDKs (Modular v10) -->
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+  
+  <!-- Firebase SDKs -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
     
-    // Your Firebase Configuration
     const firebaseConfig = {
       apiKey: "AIzaSyAzuye2uhr-j4MAUTYrjof8QPnFbUFUW3E",
       authDomain: "mugera-e51cc.firebaseapp.com",
@@ -21,114 +25,304 @@
       appId: "1:1024868637509:web:b4bd8216b06f184a9cfc2c"
     };
 
-    // Initialize Firebase
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
 
-    // Expose Firebase functions globally so the main script can use them
-    window.firebaseAuth = {
-      auth,
-      signInWithEmailAndPassword,
-      signOut,
-      onAuthStateChanged
-    };
+    window.firebaseAuth = { auth, signInWithEmailAndPassword, signOut, onAuthStateChanged };
   </script>
 
   <style>
     :root {
-      --brand-cream: #f9f8f6;
+      /* Light Theme (Default) */
+      --bg-body: #f3f4f6;
+      --bg-card: #ffffff;
+      --bg-input: #f9fafb;
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
+      --border-color: #e5e7eb;
       --brand-wood: #4a3728;
-      --brand-wood-dark: #2c2118;
       --brand-gold: #c9a05a;
-      --text-main: #2c2118;
-      --danger: #e74c3c;
-      --success: #2ecc71;
-      --info: #3498db;
+      --brand-gold-hover: #b08b4a;
+      --danger: #ef4444;
+      --success: #10b981;
+      --info: #3b82f6;
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
     }
+
+    [data-theme="dark"] {
+      --bg-body: #111827;
+      --bg-card: #1f2937;
+      --bg-input: #374151;
+      --text-main: #f9fafb;
+      --text-muted: #9ca3af;
+      --border-color: #374151;
+      --brand-wood: #d1b894;
+      --brand-gold: #e5c158;
+      --brand-gold-hover: #fcd34d;
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.5);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.6);
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: system-ui, sans-serif; background: var(--brand-cream); color: var(--text-main); padding: 20px; display: flex; flex-direction: column; min-height: 100vh;}
-    
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      transition: background-color 0.3s, color 0.3s;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    h1, h2, h3 { font-family: 'Playfair Display', serif; font-weight: 700; }
+
     /* --- LOGIN SCREEN --- */
-    #login-screen { display: flex; flex-direction: column; align-items: center; justify-content: center; flex-grow: 1; }
-    .login-box { background: #fff; padding: 40px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); max-width: 400px; width: 100%; text-align: center; border-top: 5px solid var(--brand-gold); }
-    .login-box h2 { color: var(--brand-wood); margin-bottom: 10px; }
-    .login-input { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 6px; margin-bottom: 15px; font-size: 1rem; }
-    .login-btn { width: 100%; padding: 12px; background: var(--brand-wood); color: #fff; border: none; border-radius: 6px; font-weight: bold; font-size: 1rem; cursor: pointer; transition: 0.2s; }
-    .login-btn:hover { background: var(--brand-gold); color: var(--brand-wood-dark); }
-    .error-msg { color: var(--danger); font-size: 0.85rem; margin-bottom: 15px; display: none; font-weight: 600; }
+    #login-screen {
+      display: flex; align-items: center; justify-content: center; flex-grow: 1;
+      background: linear-gradient(135deg, #2c2118 0%, #4a3728 100%);
+      position: relative; overflow: hidden;
+    }
+    
+    /* Animated Background Blobs */
+    .blob {
+      position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.4; z-index: 0;
+      animation: float 10s infinite ease-in-out alternate;
+    }
+    .blob-1 { width: 400px; height: 400px; background: var(--brand-gold); top: -100px; left: -100px; }
+    .blob-2 { width: 300px; height: 300px; background: #7a8471; bottom: -50px; right: -50px; animation-delay: -5s; }
+    
+    @keyframes float {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(50px, 50px) scale(1.1); }
+    }
 
-    /* --- MAIN APP (Hidden by default) --- */
-    #main-app { display: none; flex-direction: column; flex-grow: 1; }
-    .container { max-width: 1000px; margin: 0 auto; width: 100%; }
+    .login-box {
+      position: relative; z-index: 1; background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px); padding: 40px; border-radius: 16px;
+      box-shadow: var(--shadow-lg); max-width: 420px; width: 90%; text-align: center;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .login-box img { width: 70px; border-radius: 50%; border: 3px solid var(--brand-gold); margin-bottom: 20px; }
+    .login-box h2 { color: var(--brand-wood); margin-bottom: 8px; font-size: 1.8rem; }
+    .login-box p { color: var(--text-muted); margin-bottom: 25px; font-size: 0.9rem; }
     
-    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 2px solid var(--brand-wood); padding-bottom: 10px; flex-wrap: wrap; gap: 10px; }
-    h1 { color: var(--brand-wood); font-size: 1.5rem; }
+    .input-group { position: relative; margin-bottom: 15px; }
+    .input-group input {
+      width: 100%; padding: 14px 14px 14px 40px; border: 1px solid #d1d5db; border-radius: 8px;
+      font-size: 1rem; transition: 0.2s; background: #fff; color: #333;
+    }
+    .input-group input:focus { outline: none; border-color: var(--brand-gold); box-shadow: 0 0 0 3px rgba(201, 160, 90, 0.2); }
+    .input-group svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; fill: #9ca3af; }
     
-    .btn { padding: 10px 16px; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 8px;}
+    .login-btn {
+      width: 100%; padding: 14px; background: var(--brand-wood); color: #fff; border: none;
+      border-radius: 8px; font-weight: 600; font-size: 1rem; cursor: pointer; transition: 0.2s;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .login-btn:hover { background: var(--brand-gold); color: var(--brand-wood); }
+    .login-btn:disabled { opacity: 0.7; cursor: not-allowed; }
+    .error-msg { color: var(--danger); font-size: 0.85rem; margin-bottom: 15px; display: none; font-weight: 500; }
+
+    /* --- MAIN APP --- */
+    #main-app { display: none; flex-direction: column; flex-grow: 1; padding: 20px; }
+    .container { max-width: 1200px; margin: 0 auto; width: 100%; }
+    
+    /* Header */
+    .admin-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px solid var(--border-color);
+      flex-wrap: wrap; gap: 15px;
+    }
+    .header-left { display: flex; align-items: center; gap: 15px; }
+    .header-left img { width: 45px; height: 45px; border-radius: 50%; border: 2px solid var(--brand-gold); object-fit: cover; }
+    .header-left h1 { font-size: 1.5rem; color: var(--text-main); }
+    .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    /* Buttons */
+    .btn {
+      padding: 10px 18px; border: none; border-radius: 8px; cursor: pointer;
+      font-weight: 600; font-size: 0.9rem; transition: all 0.2s; display: inline-flex;
+      align-items: center; justify-content: center; gap: 8px; font-family: 'Inter', sans-serif;
+    }
     .btn-primary { background: var(--brand-wood); color: #fff; }
-    .btn-primary:hover { background: var(--brand-gold); }
-    .btn-danger { background: var(--danger); color: #fff; }
-    .btn-info { background: var(--info); color: #fff; font-size: 1.1rem; width: 100%; margin-top: 10px;}
-    .btn-info:hover { background: #2980b9; }
+    .btn-primary:hover { background: var(--brand-gold); color: var(--brand-wood); }
+    .btn-danger { background: rgba(239, 68, 68, 0.1); color: var(--danger); }
+    .btn-danger:hover { background: var(--danger); color: #fff; }
+    .btn-info { background: rgba(59, 130, 246, 0.1); color: var(--info); width: 100%; }
+    .btn-info:hover { background: var(--info); color: #fff; }
     .btn-success { background: var(--success); color: #fff; width: 100%; margin-top: 10px; }
+    .btn-success:hover { background: #059669; }
     
-    .layout { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    @media (max-width: 768px) { .layout { grid-template-columns: 1fr; } }
-    
-    .panel { background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border: 1px solid rgba(0,0,0,0.1); }
-    
-    .form-group { margin-bottom: 12px; }
-    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; color: var(--brand-wood); }
-    input, select, textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-family: inherit; }
-    
-    .checkbox-group { display: flex; flex-wrap: wrap; gap: 15px; align-items: center; margin-top: 5px; }
-    .checkbox-group label { display: flex; align-items: center; gap: 5px; font-weight: 400; cursor: pointer; font-size: 0.9rem; margin-bottom: 0; }
-    .checkbox-group input { width: auto; }
+    /* Theme Toggle */
+    .theme-toggle {
+      background: var(--bg-card); border: 1px solid var(--border-color); width: 40px; height: 40px;
+      border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: 0.2s; color: var(--text-main);
+    }
+    .theme-toggle:hover { border-color: var(--brand-gold); color: var(--brand-gold); }
 
-    .product-list { list-style: none; max-height: 500px; overflow-y: auto; }
-    .product-item { display: flex; justify-content: space-between; align-items: center; padding: 10px; border-bottom: 1px solid #eee; }
-    .product-item img { width: 40px; height: 40px; object-fit: cover; border-radius: 4px; margin-right: 10px; }
-    .product-info { display: flex; align-items: center; flex-grow: 1; }
-    .product-actions button { padding: 6px 10px; font-size: 0.8rem; margin-left: 5px; }
+    /* Layout */
+    .layout { display: grid; grid-template-columns: 1fr 1.2fr; gap: 25px; }
+    @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
 
-    textarea.json-output { height: 200px; font-family: monospace; font-size: 0.85rem; background: #f4f4f4; padding: 10px; }
-    .status { margin-top: 10px; font-size: 0.9rem; text-align: center; font-weight: bold; }
+    /* Panels */
+    .panel {
+      background: var(--bg-card); padding: 25px; border-radius: 12px;
+      box-shadow: var(--shadow-md); border: 1px solid var(--border-color);
+      transition: background-color 0.3s, border-color 0.3s;
+    }
+    .panel h2 { font-size: 1.25rem; margin-bottom: 20px; color: var(--brand-wood); border-bottom: 2px solid var(--border-color); padding-bottom: 10px; }
+
+    /* Forms */
+    .form-group { margin-bottom: 15px; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: var(--text-muted); }
+    input, select, textarea {
+      width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: 8px;
+      font-family: inherit; font-size: 0.95rem; background: var(--bg-input); color: var(--text-main);
+      transition: 0.2s;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--brand-gold); background: var(--bg-card); }
+
+    /* Location Checkboxes */
+    .checkbox-group { display: flex; flex-wrap: wrap; gap: 10px; }
+    .loc-chip {
+      display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px;
+      background: var(--bg-input); border: 1px solid var(--border-color); border-radius: 50px;
+      cursor: pointer; font-size: 0.85rem; transition: 0.2s; font-weight: 500;
+    }
+    .loc-chip:hover { border-color: var(--brand-gold); }
+    .loc-chip input { display: none; }
+    .loc-chip.checked { background: var(--brand-gold); color: var(--brand-wood); border-color: var(--brand-gold); }
+
+    /* Inventory Grid */
+    .product-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 15px; max-height: 600px; overflow-y: auto; padding-right: 5px; }
+    .product-card {
+      background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px;
+      overflow: hidden; display: flex; flex-direction: column; transition: 0.2s; position: relative;
+    }
+    .product-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); border-color: var(--brand-gold); }
+    .product-card-img { width: 100%; height: 140px; object-fit: cover; background: #e5e7eb; }
+    .product-card-body { padding: 12px; flex-grow: 1; display: flex; flex-direction: column; }
+    .product-card-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 4px; color: var(--text-main); line-height: 1.2; }
+    .product-card-price { font-weight: 600; color: var(--brand-gold); font-size: 0.9rem; margin-bottom: 8px; }
+    .product-card-locs { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 10px; }
+    .product-card-actions { display: flex; gap: 8px; margin-top: auto; }
+    .product-card-actions button {
+      flex: 1; padding: 6px; font-size: 0.75rem; border-radius: 6px; border: none; cursor: pointer; font-weight: 600;
+      transition: 0.2s;
+    }
+    .btn-edit { background: rgba(59, 130, 246, 0.1); color: var(--info); }
+    .btn-edit:hover { background: var(--info); color: #fff; }
+    .btn-delete { background: rgba(239, 68, 68, 0.1); color: var(--danger); }
+    .btn-delete:hover { background: var(--danger); color: #fff; }
+
+    /* Toast Notifications */
+    .toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 10px; }
+    .toast {
+      background: var(--bg-card); color: var(--text-main); padding: 15px 20px; border-radius: 8px;
+      box-shadow: var(--shadow-lg); border-left: 4px solid var(--info); font-size: 0.9rem; font-weight: 500;
+      display: flex; align-items: center; gap: 10px; transform: translateX(120%); transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+      max-width: 350px;
+    }
+    .toast.show { transform: translateX(0); }
+    .toast.success { border-left-color: var(--success); }
+    .toast.error { border-left-color: var(--danger); }
+
+    /* JSON Modal */
+    .modal-overlay {
+      display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); z-index: 9000;
+      align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s;
+    }
+    .modal-overlay.active { display: flex; opacity: 1; }
+    .modal-content {
+      background: var(--bg-card); width: 90%; max-width: 600px; border-radius: 12px;
+      padding: 25px; box-shadow: var(--shadow-lg); position: relative;
+      transform: scale(0.95); transition: transform 0.3s;
+    }
+    .modal-overlay.active .modal-content { transform: scale(1); }
+    .modal-close {
+      position: absolute; top: 15px; right: 20px; background: none; border: none;
+      font-size: 1.5rem; cursor: pointer; color: var(--text-muted);
+    }
+    .modal-close:hover { color: var(--danger); }
+    .modal-content h3 { margin-bottom: 15px; color: var(--brand-wood); }
+    .json-output {
+      width: 100%; height: 300px; font-family: 'Courier New', monospace; font-size: 0.85rem;
+      background: var(--bg-input); color: var(--text-main); padding: 15px; border-radius: 8px;
+      border: 1px solid var(--border-color); resize: vertical;
+    }
+
+    /* Spinner */
+    .spinner { animation: spin 1s linear infinite; width: 16px; height: 16px; border: 2px solid rgba(255,255,255,0.3); border-top-color: #fff; border-radius: 50%; display: none; }
+    @keyframes spin { to { transform: rotate(360deg); } }
   </style>
 </head>
 <body>
 
   <!-- LOGIN SCREEN -->
   <div id="login-screen">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
     <div class="login-box">
-      <img src="https://i.postimg.cc/6pfHTBnb/764881288-122114354949313702-6698520272344866024-n.webp" style="width: 60px; border-radius: 50%; border: 2px solid var(--brand-gold); margin-bottom: 15px;">
-      <h2>Admin Access</h2>
-      <p style="color: #666; margin-bottom: 20px; font-size: 0.9rem;">Secure login required to manage products.</p>
+      <img src="https://i.postimg.cc/6pfHTBnb/764881288-122114354949313702-6698520272344866024-n.webp" alt="Logo">
+      <h2>Admin Portal</h2>
+      <p>Secure access to manage your furniture inventory.</p>
       <div class="error-msg" id="loginError">Invalid email or password.</div>
-      <input type="email" id="adminEmail" class="login-input" placeholder="Admin Email" />
-      <input type="password" id="adminPassword" class="login-input" placeholder="Password" onkeypress="handleEnter(event)" />
-      <button class="login-btn" id="loginBtn" onclick="attemptLogin()">Log In</button>
+      
+      <div class="input-group">
+        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        <input type="email" id="adminEmail" placeholder="Admin Email" />
+      </div>
+      
+      <div class="input-group">
+        <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+        <input type="password" id="adminPassword" placeholder="Password" onkeypress="handleEnter(event)" />
+      </div>
+      
+      <button class="login-btn" id="loginBtn" onclick="attemptLogin()">
+        <span id="loginBtnText">Log In</span>
+        <div class="spinner" id="loginSpinner"></div>
+      </button>
     </div>
   </div>
 
-  <!-- MAIN APP (Hidden until login) -->
+  <!-- MAIN APP -->
   <div id="main-app">
     <div class="container">
-      <header>
-        <h1>Heritage Interiors — Product Manager</h1>
-        <div>
+      
+      <!-- Header -->
+      <header class="admin-header">
+        <div class="header-left">
+          <img src="https://i.postimg.cc/6pfHTBnb/764881288-122114354949313702-6698520272344866024-n.webp" alt="Logo">
+          <h1>Product Manager</h1>
+        </div>
+        <div class="header-actions">
+          <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle Theme">
+            <svg id="themeIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+          </button>
           <button class="btn btn-primary" onclick="window.open('index.html', '_blank')">View Live Site</button>
-          <button class="btn btn-danger" onclick="logout()" style="margin-left: 5px;">Log Out</button>
+          <button class="btn btn-danger" onclick="logout()">Log Out</button>
         </div>
       </header>
 
+      <!-- Content -->
       <div class="layout">
-        <!-- LEFT PANEL -->
+        
+        <!-- Form Panel -->
         <div class="panel">
-          <h2 id="form-title" style="margin-bottom: 15px; color: var(--brand-wood);">Add New Product</h2>
+          <h2 id="form-title">Add New Product</h2>
           <form id="product-form">
             <input type="hidden" id="edit-id">
             
-            <div class="form-group"><label>Product Name</label><input type="text" id="p-name" required /></div>
+            <div class="form-group">
+              <label>Product Name</label>
+              <input type="text" id="p-name" required placeholder="e.g. Classic Wooden Bed" />
+            </div>
+            
             <div class="form-group">
               <label>Category</label>
               <select id="p-category" required>
@@ -139,11 +333,27 @@
                 <option value="decor">Décor & Flowers</option>
               </select>
             </div>
-            <div class="form-group"><label>Badge (e.g. Top Seller, New)</label><input type="text" id="p-badge" required /></div>
-            <div class="form-group"><label>Price (Numbers only, e.g. 45000)</label><input type="number" id="p-price" required /></div>
-            <div class="form-group"><label>Image URL</label><input type="url" id="p-image" required /></div>
-            <div class="form-group"><label>Description</label><textarea id="p-desc" required></textarea></div>
-            
+
+            <div class="form-group">
+              <label>Badge (e.g. Top Seller, New)</label>
+              <input type="text" id="p-badge" required placeholder="e.g. Top Seller" />
+            </div>
+
+            <div class="form-group">
+              <label>Price (Numbers only, e.g. 45000)</label>
+              <input type="number" id="p-price" required placeholder="45000" />
+            </div>
+
+            <div class="form-group">
+              <label>Image URL</label>
+              <input type="url" id="p-image" required placeholder="https://example.com/image.jpg" />
+            </div>
+
+            <div class="form-group">
+              <label>Description</label>
+              <textarea id="p-desc" required placeholder="Brief description of the item..."></textarea>
+            </div>
+
             <div class="form-group">
               <label>Available In:</label>
               <div class="checkbox-group" id="locationCheckboxes">
@@ -151,79 +361,138 @@
               </div>
             </div>
 
-            <button type="submit" class="btn btn-primary" style="width: 100%;">Save Product</button>
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;" id="saveBtn">
+              <span id="saveBtnText">Save Product</span>
+              <div class="spinner" id="saveSpinner"></div>
+            </button>
             <button type="button" class="btn btn-danger" id="cancel-btn" style="width: 100%; margin-top: 10px; display: none;" onclick="resetForm()">Cancel Edit</button>
           </form>
         </div>
 
-        <!-- RIGHT PANEL -->
+        <!-- Inventory Panel -->
         <div class="panel">
-          <h2 style="margin-bottom: 15px; color: var(--brand-wood);">Current Inventory</h2>
-          <ul class="product-list" id="inventory-list"></ul>
-          <hr style="margin: 20px 0; border: none; border-top: 1px solid #eee;">
+          <h2>Current Inventory</h2>
+          <div class="product-list" id="inventory-list">
+            <!-- Products injected here -->
+          </div>
           
-          <h3 style="margin-bottom: 10px; font-size: 1rem;">Export Data</h3>
-          <p style="font-size: 0.85rem; color: #666; margin-bottom: 10px;">Click below to copy the updated JSON and paste it into your website's file manager.</p>
-          
-          <textarea class="json-output" id="json-preview" readonly></textarea>
-          <button class="btn btn-info" onclick="copyJSON()">📋 Copy JSON to Clipboard</button>
-          <button class="btn btn-success" onclick="downloadJSON()">⬇ Or Download products.json</button>
-          
-          <div class="status" id="status-msg"></div>
+          <div style="margin-top: 25px; padding-top: 20px; border-top: 1px solid var(--border-color);">
+            <button class="btn btn-info" onclick="openJsonModal()">📋 Preview & Copy JSON</button>
+          </div>
         </div>
+
       </div>
     </div>
   </div>
 
-<script>
-  // Wait for Firebase to initialize, then check auth state
-  document.addEventListener('DOMContentLoaded', () => {
-    if (!window.firebaseAuth) {
-      console.error("Firebase not loaded.");
-      return;
-    }
+  <!-- JSON Modal -->
+  <div class="modal-overlay" id="jsonModal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeJsonModal()">&times;</button>
+      <h3>Export Products JSON</h3>
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">Copy this code and replace the contents of your <code>products.json</code> file.</p>
+      <textarea class="json-output" id="json-preview" readonly></textarea>
+      <button class="btn btn-success" onclick="copyJSON()" style="margin-top: 15px;">📋 Copy to Clipboard</button>
+    </div>
+  </div>
 
-    // This runs automatically when the user logs in or out
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+<script>
+  // --- THEME LOGIC ---
+  const themeToggle = document.getElementById('themeToggle');
+  const themeIcon = document.getElementById('themeIcon');
+  
+  function initTheme() {
+    const savedTheme = localStorage.getItem('admin_theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    updateThemeIcon(savedTheme);
+  }
+
+  function toggleTheme() {
+    const current = document.documentElement.getAttribute('data-theme');
+    const next = current === 'light' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('admin_theme', next);
+    updateThemeIcon(next);
+  }
+
+  function updateThemeIcon(theme) {
+    if (theme === 'dark') {
+      themeIcon.innerHTML = '<path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+    } else {
+      themeIcon.innerHTML = '<path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>';
+    }
+  }
+
+  initTheme();
+
+  // --- TOAST SYSTEM ---
+  function showToast(message, type = 'info') {
+    const container = document.getElementById('toastContainer');
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+    
+    let icon = 'ℹ️';
+    if (type === 'success') icon = '✅';
+    if (type === 'error') icon = '❌';
+    
+    toast.innerHTML = `<span>${icon}</span> <span>${message}</span>`;
+    container.appendChild(toast);
+    
+    // Trigger animation
+    setTimeout(() => toast.classList.add('show'), 10);
+    
+    // Remove after 4 seconds
+    setTimeout(() => {
+      toast.classList.remove('show');
+      setTimeout(() => toast.remove(), 300);
+    }, 4000);
+  }
+
+  // --- FIREBASE AUTH ---
+  document.addEventListener('DOMContentLoaded', () => {
+    if (!window.firebaseAuth) return;
+
     window.firebaseAuth.onAuthStateChanged(window.firebaseAuth.auth, (user) => {
       if (user) {
-        // User is signed in
         document.getElementById('login-screen').style.display = 'none';
         document.getElementById('main-app').style.display = 'flex';
-        loadData(); // Load products only after login
+        loadData();
       } else {
-        // User is signed out
         document.getElementById('login-screen').style.display = 'flex';
         document.getElementById('main-app').style.display = 'none';
       }
     });
   });
 
-  function handleEnter(e) {
-    if (e.key === "Enter") attemptLogin();
-  }
+  function handleEnter(e) { if (e.key === "Enter") attemptLogin(); }
 
   async function attemptLogin() {
     const email = document.getElementById('adminEmail').value;
     const password = document.getElementById('adminPassword').value;
     const btn = document.getElementById('loginBtn');
+    const btnText = document.getElementById('loginBtnText');
+    const spinner = document.getElementById('loginSpinner');
     const errorEl = document.getElementById('loginError');
 
-    btn.innerText = "Authenticating...";
     btn.disabled = true;
+    btnText.innerText = "Authenticating...";
+    spinner.style.display = 'block';
     errorEl.style.display = 'none';
 
     try {
       await window.firebaseAuth.signInWithEmailAndPassword(window.firebaseAuth.auth, email, password);
-      // Success! The onAuthStateChanged listener will handle showing the app.
     } catch (error) {
-      // Clean up the error message for the user
       let msg = error.message.replace("Firebase: ", "");
       if (msg.includes("auth/invalid-credential")) msg = "Incorrect email or password.";
       if (msg.includes("auth/user-not-found")) msg = "No admin account found with that email.";
       
       errorEl.innerText = msg;
       errorEl.style.display = 'block';
-      btn.innerText = "Log In";
+      btnText.innerText = "Log In";
+      spinner.style.display = 'none';
       btn.disabled = false;
     }
   }
@@ -232,7 +501,7 @@
     await window.firebaseAuth.signOut(window.firebaseAuth.auth);
   }
 
-  // --- DATA & APP LOGIC (Reads local JSON) ---
+  // --- DATA & APP LOGIC ---
   let products = [];
   let availableLocations = [];
 
@@ -248,7 +517,7 @@
       if (savedDraft) {
         products = JSON.parse(savedDraft);
         renderList();
-        showStatus("Loaded your local draft. Remember to Copy and Update the server file!", "orange");
+        showToast("Loaded local draft. Remember to export to update the live site!", "info");
       } else {
         const prodRes = await fetch('products.json');
         if (prodRes.ok) {
@@ -261,7 +530,7 @@
       }
     } catch (error) {
       console.error("Error loading data:", error);
-      showStatus("Error loading files. Are you running a local server?", "red");
+      showToast("Error loading JSON files. Ensure you are running a local server.", "error");
     }
   }
 
@@ -272,8 +541,18 @@
       return;
     }
     container.innerHTML = availableLocations.map(loc => `
-      <label><input type="checkbox" value="${loc.id}" class="p-location"> ${loc.name}</label>
+      <label class="loc-chip" id="chip-${loc.id}">
+        <input type="checkbox" value="${loc.id}" class="p-location" onchange="toggleChip('${loc.id}')"> 
+        ${loc.name}
+      </label>
     `).join('');
+  }
+
+  function toggleChip(id) {
+    const chip = document.getElementById(`chip-${id}`);
+    const checkbox = chip.querySelector('input');
+    if (checkbox.checked) chip.classList.add('checked');
+    else chip.classList.remove('checked');
   }
 
   function renderList() {
@@ -282,7 +561,7 @@
     jsonPreview.value = JSON.stringify(products, null, 2);
 
     if (products.length === 0) {
-      list.innerHTML = '<li style="padding: 10px; color: #888;">No products yet.</li>';
+      list.innerHTML = '<p style="padding: 20px; text-align: center; color: var(--text-muted);">No products yet. Add your first item!</p>';
       return;
     }
 
@@ -293,31 +572,40 @@
       }).join(', ');
 
       return `
-      <li class="product-item">
-        <div class="product-info">
-          <img src="${p.image}" onerror="this.src='https://via.placeholder.com/40'" alt="img">
-          <div>
-            <strong>${p.name}</strong><br>
-            <small style="color: #666;">${p.category} — KSh ${parseInt(p.price).toLocaleString()}</small><br>
-            <small style="color: var(--info); font-weight: 600;">📍 ${locNames || 'No locations'}</small>
+      <div class="product-card">
+        <img src="${p.image}" onerror="this.src='https://via.placeholder.com/200x140?text=No+Image'" class="product-card-img" alt="${p.name}">
+        <div class="product-card-body">
+          <div class="product-card-title">${p.name}</div>
+          <div class="product-card-price">KSh ${parseInt(p.price).toLocaleString()}</div>
+          <div class="product-card-locs">📍 ${locNames || 'No locations'}</div>
+          <div class="product-card-actions">
+            <button class="btn-edit" onclick="editProduct(${index})">Edit</button>
+            <button class="btn-delete" onclick="deleteProduct(${index})">Delete</button>
           </div>
         </div>
-        <div class="product-actions">
-          <button class="btn btn-primary" onclick="editProduct(${index})">Edit</button>
-          <button class="btn btn-danger" onclick="deleteProduct(${index})">Delete</button>
-        </div>
-      </li>
+      </div>
     `}).join('');
   }
 
-  document.getElementById('product-form').addEventListener('submit', function(e) {
+  document.getElementById('product-form').addEventListener('submit', async function(e) {
     e.preventDefault();
     
+    const saveBtn = document.getElementById('saveBtn');
+    const saveBtnText = document.getElementById('saveBtnText');
+    const saveSpinner = document.getElementById('saveSpinner');
+    
+    saveBtn.disabled = true;
+    saveBtnText.innerText = "Saving...";
+    saveSpinner.style.display = 'block';
+
     const editId = document.getElementById('edit-id').value;
     const selectedLocs = Array.from(document.querySelectorAll('.p-location:checked')).map(cb => cb.value);
     
     if (selectedLocs.length === 0) {
-      alert("Please select at least one location for this product.");
+      showToast("Please select at least one location.", "error");
+      saveBtn.disabled = false;
+      saveBtnText.innerText = "Save Product";
+      saveSpinner.style.display = 'none';
       return;
     }
     
@@ -335,14 +623,21 @@
     if (editId) {
       const index = products.findIndex(p => p.id === editId);
       products[index] = newProduct;
+      showToast("Product updated locally!", "success");
     } else {
       products.push(newProduct);
+      showToast("Product added locally!", "success");
     }
 
     localStorage.setItem('heritage_products_draft', JSON.stringify(products));
+    
+    // Reset button state
+    saveBtn.disabled = false;
+    saveBtnText.innerText = "Save Product";
+    saveSpinner.style.display = 'none';
+    
     renderList();
     resetForm();
-    showStatus("Saved locally. Click 'Copy JSON' to update your live site.", "orange");
   });
 
   function editProduct(index) {
@@ -355,13 +650,15 @@
     document.getElementById('p-image').value = p.image;
     document.getElementById('p-desc').value = p.description;
 
+    // Update location chips
     document.querySelectorAll('.p-location').forEach(cb => {
       cb.checked = p.locations && p.locations.includes(cb.value);
+      toggleChip(cb.value); // Update visual state
     });
 
     document.getElementById('form-title').innerText = "Edit Product";
     document.getElementById('cancel-btn').style.display = "block";
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function deleteProduct(index) {
@@ -369,7 +666,7 @@
       products.splice(index, 1);
       localStorage.setItem('heritage_products_draft', JSON.stringify(products));
       renderList();
-      showStatus("Product deleted. Copy the JSON to apply changes.", "orange");
+      showToast("Product removed.", "info");
     }
   }
 
@@ -378,7 +675,27 @@
     document.getElementById('edit-id').value = "";
     document.getElementById('form-title').innerText = "Add New Product";
     document.getElementById('cancel-btn').style.display = "none";
+    
+    // Reset all chips
+    document.querySelectorAll('.p-location').forEach(cb => {
+      cb.checked = false;
+      toggleChip(cb.value);
+    });
   }
+
+  // --- JSON MODAL LOGIC ---
+  function openJsonModal() {
+    document.getElementById('jsonModal').classList.add('active');
+  }
+
+  function closeJsonModal() {
+    document.getElementById('jsonModal').classList.remove('active');
+  }
+
+  // Close modal on outside click
+  document.getElementById('jsonModal').addEventListener('click', (e) => {
+    if (e.target === document.getElementById('jsonModal')) closeJsonModal();
+  });
 
   function copyJSON() {
     const jsonText = document.getElementById('json-preview');
@@ -386,32 +703,14 @@
     jsonText.setSelectionRange(0, 99999);
     
     navigator.clipboard.writeText(jsonText.value).then(() => {
-      showStatus("✅ Copied! Paste into products.json on your server.", "green");
+      showToast("JSON copied to clipboard! Paste it into products.json.", "success");
       localStorage.removeItem('heritage_products_draft');
+      closeJsonModal();
     }).catch(err => {
       document.execCommand('copy');
-      showStatus("✅ Copied! Paste into products.json.", "green");
+      showToast("JSON copied to clipboard!", "success");
+      closeJsonModal();
     });
-  }
-
-  function downloadJSON() {
-    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(products, null, 2));
-    const downloadAnchorNode = document.createElement('a');
-    downloadAnchorNode.setAttribute("href",     dataStr);
-    downloadAnchorNode.setAttribute("download", "products.json");
-    document.body.appendChild(downloadAnchorNode);
-    downloadAnchorNode.click();
-    downloadAnchorNode.remove();
-    
-    localStorage.removeItem('heritage_products_draft');
-    showStatus("✅ Downloaded! Upload to your server.", "green");
-  }
-
-  function showStatus(msg, color) {
-    const el = document.getElementById('status-msg');
-    el.style.color = color;
-    el.innerText = msg;
-    setTimeout(() => { el.innerText = ""; }, 6000);
   }
 </script>
 
