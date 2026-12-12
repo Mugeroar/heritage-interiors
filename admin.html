@@ -13,20 +13,23 @@
       --text-main: #2c2118;
       --danger: #e74c3c;
       --success: #2ecc71;
+      --info: #3498db;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: system-ui, sans-serif; background: var(--brand-cream); color: var(--text-main); padding: 20px; }
     
     .container { max-width: 1000px; margin: 0 auto; }
     
-    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 2px solid var(--brand-wood); padding-bottom: 10px; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 2px solid var(--brand-wood); padding-bottom: 10px; flex-wrap: wrap; gap: 10px; }
     h1 { color: var(--brand-wood); font-size: 1.5rem; }
     
-    .btn { padding: 10px 16px; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; transition: 0.2s; }
+    .btn { padding: 10px 16px; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 8px;}
     .btn-primary { background: var(--brand-wood); color: #fff; }
     .btn-primary:hover { background: var(--brand-gold); }
     .btn-danger { background: var(--danger); color: #fff; }
-    .btn-success { background: var(--success); color: #fff; font-size: 1.1rem; width: 100%; margin-top: 20px; }
+    .btn-info { background: var(--info); color: #fff; font-size: 1.1rem; width: 100%; margin-top: 10px;}
+    .btn-info:hover { background: #2980b9; }
+    .btn-success { background: var(--success); color: #fff; width: 100%; margin-top: 10px; }
     
     .layout { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
     @media (max-width: 768px) { .layout { grid-template-columns: 1fr; } }
@@ -43,7 +46,7 @@
     .product-info { display: flex; align-items: center; flex-grow: 1; }
     .product-actions button { padding: 6px 10px; font-size: 0.8rem; margin-left: 5px; }
 
-    textarea.json-output { height: 200px; font-family: monospace; font-size: 0.85rem; background: #f4f4f4; }
+    textarea.json-output { height: 200px; font-family: monospace; font-size: 0.85rem; background: #f4f4f4; padding: 10px; }
     .status { margin-top: 10px; font-size: 0.9rem; text-align: center; font-weight: bold; }
   </style>
 </head>
@@ -52,7 +55,10 @@
 <div class="container">
   <header>
     <h1>Heritage Interiors — Product Manager</h1>
-    <button class="btn btn-primary" onclick="window.open('index.html', '_blank')">View Live Site</button>
+    <div>
+      <button class="btn btn-primary" onclick="window.open('index.html', '_blank')">View Live Site</button>
+      <button class="btn btn-danger" onclick="resetToServerData()" style="margin-left: 5px;">Reset Draft</button>
+    </div>
   </header>
 
   <div class="layout">
@@ -107,17 +113,21 @@
     <div class="panel">
       <h2 style="margin-bottom: 15px; color: var(--brand-wood);">Current Inventory</h2>
       
-      <!-- This list is populated by JS -->
       <ul class="product-list" id="inventory-list"></ul>
 
       <hr style="margin: 20px 0; border: none; border-top: 1px solid #eee;">
       
       <h3 style="margin-bottom: 10px; font-size: 1rem;">Export Data</h3>
-      <p style="font-size: 0.85rem; color: #666; margin-bottom: 10px;">Click below to download the updated <code>products.json</code> file.</p>
+      <p style="font-size: 0.85rem; color: #666; margin-bottom: 10px;">Click below to copy the updated JSON and paste it into your website's file manager.</p>
       
       <textarea class="json-output" id="json-preview" readonly></textarea>
       
-      <button class="btn btn-success" onclick="downloadJSON()">⬇ Download products.json</button>
+      <!-- The New Copy Button -->
+      <button class="btn btn-info" onclick="copyJSON()">📋 Copy JSON to Clipboard</button>
+      
+      <!-- Kept Download as backup -->
+      <button class="btn btn-success" onclick="downloadJSON()">⬇ Or Download products.json</button>
+      
       <div class="status" id="status-msg"></div>
     </div>
   </div>
@@ -128,6 +138,15 @@
 
   // 1. Load existing data from the JSON file on startup
   async function loadProducts() {
+    const savedDraft = localStorage.getItem('heritage_products_draft');
+    
+    if (savedDraft) {
+      products = JSON.parse(savedDraft);
+      renderList();
+      showStatus("Loaded your local draft. Remember to Copy and Update the server file!", "orange");
+      return;
+    }
+
     try {
       const response = await fetch('products.json');
       products = await response.json();
@@ -176,7 +195,7 @@
     const editId = document.getElementById('edit-id').value;
     
     const newProduct = {
-      id: editId || "p" + Date.now(), // Generate random ID if new
+      id: editId || "p" + Date.now(),
       category: document.getElementById('p-category').value,
       badge: document.getElementById('p-badge').value,
       name: document.getElementById('p-name').value,
@@ -186,17 +205,17 @@
     };
 
     if (editId) {
-      // Update existing
       const index = products.findIndex(p => p.id === editId);
       products[index] = newProduct;
     } else {
-      // Add new
       products.push(newProduct);
     }
 
+    localStorage.setItem('heritage_products_draft', JSON.stringify(products));
+    
     renderList();
     resetForm();
-    showStatus("Product saved locally. Don't forget to download!", "orange");
+    showStatus("Saved locally. Click 'Copy JSON' to update your live site.", "orange");
   });
 
   // 4. Edit function
@@ -219,8 +238,9 @@
   function deleteProduct(index) {
     if(confirm("Are you sure you want to delete this product?")) {
       products.splice(index, 1);
+      localStorage.setItem('heritage_products_draft', JSON.stringify(products));
       renderList();
-      showStatus("Product deleted. Download to apply changes.", "orange");
+      showStatus("Product deleted. Copy the JSON to apply changes.", "orange");
     }
   }
 
@@ -232,24 +252,49 @@
     document.getElementById('cancel-btn').style.display = "none";
   }
 
-  // 7. Download the JSON file
+  // 7. COPY JSON FUNCTION
+  function copyJSON() {
+    const jsonText = document.getElementById('json-preview');
+    jsonText.select();
+    jsonText.setSelectionRange(0, 99999); // For mobile devices
+    
+    navigator.clipboard.writeText(jsonText.value).then(() => {
+      showStatus("✅ Copied! Now paste this into your products.json file on your server.", "green");
+      localStorage.removeItem('heritage_products_draft'); // Clear draft after copy
+    }).catch(err => {
+      // Fallback for older browsers
+      document.execCommand('copy');
+      showStatus("✅ Copied! Paste into your products.json file.", "green");
+    });
+  }
+
+  // 8. Download the JSON file (Backup)
   function downloadJSON() {
     const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(products, null, 2));
     const downloadAnchorNode = document.createElement('a');
     downloadAnchorNode.setAttribute("href",     dataStr);
     downloadAnchorNode.setAttribute("download", "products.json");
-    document.body.appendChild(downloadAnchorNode); // required for firefox
+    document.body.appendChild(downloadAnchorNode);
     downloadAnchorNode.click();
     downloadAnchorNode.remove();
     
-    showStatus("✅ Downloaded! Upload this file to your server to update the site.", "green");
+    localStorage.removeItem('heritage_products_draft');
+    showStatus("✅ Downloaded! Upload to your server.", "green");
+  }
+
+  // 9. Reset to server data
+  function resetToServerData() {
+    if(confirm("This will discard your local edits and reload from the server. Are you sure?")) {
+      localStorage.removeItem('heritage_products_draft');
+      loadProducts();
+    }
   }
 
   function showStatus(msg, color) {
     const el = document.getElementById('status-msg');
     el.style.color = color;
     el.innerText = msg;
-    setTimeout(() => { el.innerText = ""; }, 5000);
+    setTimeout(() => { el.innerText = ""; }, 6000);
   }
 
   // Initialize
