@@ -6,7 +6,8 @@
     "name": "Classic Hardwood 6-Seater",
     "description": "Timeless solid wood dining table accompanied by 6 fully upholstered chairs. Perfect for family meals and hosting guests.",
     "price": "From KSh 75,000",
-    "image": "https://i.postimg.cc/K8kVY6Q6/Gemini-Generated-Image-6klrmf6klrmf6klr.webp"
+    "image": "https://i.postimg.cc/K8kVY6Q6/Gemini-Generated-Image-6klrmf6klrmf6klr.webp",
+    "locations": ["nairobi"]
   },
   {
     "id": "p1797078297355",
@@ -15,6 +16,7 @@
     "name": "Heritage Flat Dining Set",
     "description": "Made of real Mahoganny",
     "price": "From Ksh 52000",
-    "image": "https://github.com/user-attachments/assets/e22dc3e7-6732-4a4a-9cc4-02ddd7539a3d"
+    "image": "https://github.com/user-attachments/assets/e22dc3e7-6732-4a4a-9cc4-02ddd7539a3d",
+    "locations": ["mombasa"]
   }
 ]
