@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Request a Quote | The Heritage Interiors</title>
+  <meta name="description" content="Get a custom furniture quote from The Heritage Interiors. Fill out our quick form and send it directly to our WhatsApp for a fast response." />
+  
+  <style>
+    /* --- THEME VARIABLES (Matching your main site) --- */
+    :root {
+      --brand-cream: #f9f8f6;
+      --brand-sage-light: #eef0eb;
+      --brand-wood: #4a3728;
+      --brand-wood-dark: #2c2118;
+      --brand-gold: #c9a05a;
+      --text-main: #2c2118;
+      --text-muted: #665c54;
+      --wa-green: #25d366;
+      --wa-hover: #1ebe5d;
+      --border-color: rgba(74, 55, 40, 0.15);
+      
+      --fs-xs: clamp(0.75rem, 0.7rem + 0.2vw, 0.85rem);
+      --fs-sm: clamp(0.85rem, 0.8rem + 0.25vw, 0.95rem);
+      --fs-base: clamp(1rem, 0.95rem + 0.25vw, 1.05rem);
+      --fs-xl: clamp(1.5rem, 1.3rem + 1vw, 2rem);
+      
+      --radius-md: 8px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--brand-cream);
+      color: var(--text-main);
+      line-height: 1.5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .form-container {
+      background: #ffffff;
+      width: 100%;
+      max-width: 550px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      position: relative;
+    }
+
+    /* --- HEADER WITH LOGO --- */
+    .form-header {
+      background: var(--brand-wood-dark);
+      padding: 40px 20px 30px;
+      text-align: center;
+      position: relative;
+    }
+
+    .logo-wrapper {
+      width: 100px;
+      height: 100px;
+      margin: 0 auto 15px;
+      border-radius: 50%;
+      border: 3px solid var(--brand-gold);
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    .logo-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .form-header h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: var(--fs-xl);
+      margin-bottom: 6px;
+      color: var(--brand-gold);
+      letter-spacing: 0.02em;
+    }
+
+    .form-header p {
+      font-size: var(--fs-sm);
+      color: #b8a99a;
+    }
+
+    .form-body {
+      padding: 30px 25px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--brand-wood);
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      font-size: var(--fs-base);
+      font-family: inherit;
+      background: var(--brand-cream);
+      color: var(--text-main);
+      transition: border-color 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--brand-gold);
+      background: #fff;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: var(--wa-green);
+      color: #fff;
+      border: none;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      font-size: var(--fs-base);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .submit-btn:hover {
+      background: var(--wa-hover);
+      transform: translateY(-2px);
+    }
+
+    .form-footer {
+      text-align: center;
+      padding: 20px;
+      background: var(--brand-sage-light);
+      border-top: 1px solid var(--border-color);
+      font-size: var(--fs-xs);
+      color: var(--text-muted);
+    }
+
+    .form-footer a {
+      color: var(--brand-wood);
+      font-weight: 700;
+      text-decoration: none;
+    }
+  </style>
+  <!-- Google Fonts for Header -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Facebook SDK (Needed if you embed this directly into a Facebook Tab) -->
+  <div id="fb-root"></div>
+  <script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v18.0" nonce="randomnonce"></script>
+
+  <div class="form-container">
+    <div class="form-header">
+      <!-- Logo Added Here -->
+      <div class="logo-wrapper">
+        <img src="https://i.postimg.cc/6pfHTBnb/764881288-122114354949313702-6698520272344866024-n.webp" alt="The Heritage Interiors Logo" />
+      </div>
+      <h1>The Heritage Interiors</h1>
+      <p>Request a custom quote via WhatsApp</p>
+    </div>
+
+    <div class="form-body">
+      <form id="wa-form">
+        
+        <div class="form-group">
+          <label for="name">Your Name *</label>
+          <input type="text" id="name" placeholder="e.g. Jane Doe" required />
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Your Phone Number *</label>
+          <input type="tel" id="phone" placeholder="e.g. 0712 345 678" required />
+        </div>
+
+        <div class="form-group">
+          <label for="category">What are you looking for?</label>
+          <select id="category">
+            <option value="Dining Sets">Dining Sets</option>
+            <option value="Beds">Beds</option>
+            <option value="Sofas">Sofas</option>
+            <option value="Lighting & Lampshades">Lighting & Lampshades</option>
+            <option value="Décor & Flowers">Décor & Flowers</option>
+            <option value="Custom Project / Other">Custom Project / Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="budget">Estimated Budget (Optional)</label>
+          <select id="budget">
+            <option value="Not specified">Not specified</option>
+            <option value="Under KSh 20,000">Under KSh 20,000</option>
+            <option value="KSh 20,000 - 50,000">KSh 20,000 - 50,000</option>
+            <option value="KSh 50,000 - 100,000">KSh 50,000 - 100,000</option>
+            <option value="KSh 100,000+">KSh 100,000+</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Specific Details / Custom Requests</label>
+          <textarea id="message" placeholder="Tell us about your space, preferred colors, wood types, or any specific dimensions..."></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Send via WhatsApp
+        </button>
+
+      </form>
+    </div>
+
+    <div class="form-footer">
+      Prefer to call? <a href="tel:+254727211191">0727 211 191</a>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('wa-form').addEventListener('submit', function(e) {
+      e.preventDefault(); // Prevent standard form submission
+
+      // 1. Get the values from the form
+      const name = document.getElementById('name').value;
+      const phone = document.getElementById('phone').value;
+      const category = document.getElementById('category').value;
+      const budget = document.getElementById('budget').value;
+      const message = document.getElementById('message').value;
+
+      // 2. Your WhatsApp number
+      const waNumber = "254727211191"; 
+
+      // 3. Construct the message template
+      let waMessage = `*New Website Enquiry*%0A%0A`;
+      waMessage += `*Name:* ${name}%0A`;
+      waMessage += `*Phone:* ${phone}%0A`;
+      waMessage += `*Interested In:* ${category}%0A`;
+      waMessage += `*Budget:* ${budget}%0A`;
+      
+      // Add the custom message if they typed one
+      if (message.trim() !== "") {
+        waMessage += `*Details:* ${message}%0A`;
+      }
+
+      // 4. Open WhatsApp with the formatted message
+      const waUrl = `https://wa.me/${waNumber}?text=${waMessage}`;
+      window.open(waUrl, '_blank');
+    });
+  </script>
+
+</body>
+</html>
