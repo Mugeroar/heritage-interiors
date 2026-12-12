@@ -5,344 +5,586 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   
   <!-- SEO Meta Tags -->
-  <title>The Heritage Interiors | Premium Furniture, Beds, Sofas & Décor in Kenya</title>
-  <meta name="description" content="Discover handcrafted dining sets, beds, sofas, lighting, and interior décor at The Heritage Interiors. Custom wood stains and fabrics available. Enquire on WhatsApp 0727211191." />
-  <meta name="keywords" content="furniture Kenya, dining sets Nairobi, beds, sofas, lampshades, interior decor, Heritage Interiors" />
+  <title>The Heritage Interiors | Premium Custom Furniture in Nairobi</title>
+  <meta name="description" content="Discover custom, premium furniture in Nairobi. We design dining sets, beds, sofas, lighting, and decor. No showroom needed — we bring your dream space to life via WhatsApp." />
+  <meta name="keywords" content="custom furniture Nairobi, interior design Kenya, luxury dining sets, custom beds, sofas, lighting, Heritage Interiors" />
   
   <!-- Open Graph / Social Media -->
-  <meta property="og:title" content="The Heritage Interiors | Premium Furniture & Décor" />
-  <meta property="og:description" content="Browse our collection of dining sets, beds, sofas, and lighting. Custom finishes available." />
-  <meta property="og:image" content="https://yourwebsite.com/images/hero-og.jpg" />
+  <meta property="og:title" content="The Heritage Interiors | Premium Custom Furniture" />
+  <meta property="og:description" content="Remote-first furniture & interior design brand in Nairobi. Inquire, connect, and we bring your custom pieces to life." />
+  <meta property="og:image" content="https://i.postimg.cc/K8kVY6Q6/Gemini-Generated-Image-6klrmf6klrmf6klr.webp" />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://yourwebsite.com" />
 
-  <!-- JSON-LD Structured Data for Local Business -->
+  <!-- JSON-LD Structured Data -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "FurnitureStore",
     "name": "The Heritage Interiors",
-    "description": "Premium furniture and interior décor store in Kenya specializing in dining sets, beds, sofas, and lighting.",
-    "telephone": "+254727211191",
+    "image": "https://i.postimg.cc/6pfHTBnb/764881288-122114354949313702-6698520272344866024-n.webp",
+    "description": "Remote-first furniture & interior design brand in Nairobi. Custom and ready-made furniture.",
+    "telephone": "+254784599322",
     "url": "https://yourwebsite.com",
     "sameAs": [
       "https://www.facebook.com/heritageinterios",
       "https://www.tiktok.com/@t_gk001",
       "https://www.instagram.com/the_heritageinteriors"
     ],
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Nairobi",
-      "addressCountry": "KE"
-    }
+    "address": { "@type": "PostalAddress", "addressLocality": "Nairobi", "addressCountry": "KE" }
   }
   </script>
 
   <style>
+    /* --- PREMIUM THEME VARIABLES --- */
     :root {
-      --bg: #0f1115;
-      --surface: #171a21;
-      --surface-2: #1f242e;
-      --text: #f3f4f6;
-      --muted: #a1a8b3;
-      --gold: #d4af37;
-      --gold-hover: #e5c158;
-      --border: #2a303c;
-      --wa: #25d366;
-      --fb: #1877f2;
-      --tt: #000000;
-      --ig: #e4405f;
+      /* Brand Colors */
+      --brand-cream: #f9f8f6;
+      --brand-sage: #7a8471; /* Matched from your FB cover */
+      --brand-sage-light: #eef0eb;
+      --brand-wood: #4a3728; /* Deep wood tone */
+      --brand-wood-dark: #2c2118;
+      --brand-gold: #c9a05a; /* Antique gold */
+      --brand-gold-hover: #b08b4a;
+      
+      /* Functional Colors */
+      --text-main: #2c2118;
+      --text-muted: #665c54;
+      --wa-green: #25d366;
+      --wa-hover: #1ebe5d;
+      --fb-blue: #1877f2;
+
+      /* Fluid Typography System */
+      --fs-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.85rem);
+      --fs-sm: clamp(0.875rem, 0.8rem + 0.3vw, 1rem);
+      --fs-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --fs-lg: clamp(1.125rem, 1rem + 0.6vw, 1.35rem);
+      --fs-xl: clamp(1.5rem, 1.2rem + 1.5vw, 2rem);
+      --fs-2xl: clamp(2rem, 1.5rem + 2.5vw, 3rem);
+      --fs-3xl: clamp(2.5rem, 1.8rem + 3.5vw, 4rem);
+
+      /* Spacing */
+      --space-sm: 1rem;
+      --space-md: 2rem;
+      --space-lg: 4rem;
+      --space-xl: 6rem;
+
+      /* Effects */
+      --radius-md: 12px;
+      --radius-lg: 24px;
+      --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+      --shadow-hover: 0 20px 40px -10px rgba(74, 55, 40, 0.15);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
+    /* --- RESET & BASE --- */
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--brand-cream);
+      color: var(--text-main);
       line-height: 1.6;
+      font-size: var(--fs-base);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .brand-font {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--brand-wood-dark);
     }
 
     a { color: inherit; text-decoration: none; }
     img { max-width: 100%; display: block; }
 
-    /* HEADER */
-    header {
-      border-bottom: 1px solid var(--border);
-      background: rgba(15, 17, 21, 0.95);
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      backdrop-filter: blur(10px);
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 var(--space-md);
     }
 
-    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+    /* --- HEADER (Glassmorphism) --- */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      background: rgba(249, 248, 246, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(44, 33, 24, 0.05);
+      transition: var(--transition);
+    }
 
     .nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 70px;
-      gap: 15px;
-      flex-wrap: wrap;
+      min-height: 80px;
     }
 
-    .brand {
-      font-weight: 800;
-      letter-spacing: 0.08em;
+    .brand-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--brand-gold);
+    }
+
+    .brand-text {
+      font-size: var(--fs-lg);
+      letter-spacing: 0.05em;
       text-transform: uppercase;
-      font-size: 1rem;
-      color: var(--gold);
+      color: var(--brand-wood);
     }
 
-    .nav-links { display: flex; align-items: center; gap: 12px; font-size: 0.9rem; flex-wrap: wrap; }
-    
-    .nav-links a { padding: 6px 12px; transition: color 0.2s; }
-    .nav-links a:hover { color: var(--gold); }
-
-    .social-pill {
-      display: inline-flex;
+    .nav-links {
+      display: none; /* Hidden on mobile for clean look */
       align-items: center;
-      gap: 6px;
-      padding: 6px 14px;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      font-size: 0.8rem;
+      gap: var(--space-md);
+      font-size: var(--fs-sm);
+      font-weight: 500;
+    }
+
+    @media (min-width: 768px) {
+      .nav-links { display: flex; }
+    }
+
+    .nav-links a:hover { color: var(--brand-gold); }
+
+    /* --- HERO SECTION --- */
+    .hero {
+      position: relative;
+      padding-top: 140px;
+      padding-bottom: var(--space-lg);
+      background: linear-gradient(135deg, var(--brand-sage-light) 0%, var(--brand-cream) 100%);
+      display: flex;
+      align-items: center;
+      min-height: 85vh;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    @media (min-width: 992px) {
+      .hero-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .hero-content h1 {
+      font-size: var(--fs-3xl);
+      margin-bottom: var(--space-sm);
+      color: var(--brand-wood-dark);
+    }
+
+    .hero-content h1 span {
+      color: var(--brand-gold);
+      font-style: italic;
+    }
+
+    .hero-content p {
+      font-size: var(--fs-lg);
+      color: var(--text-muted);
+      margin-bottom: var(--space-md);
+      max-width: 90%;
+    }
+
+    .hero-image-wrapper {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      aspect-ratio: 4/3;
+    }
+
+    .hero-image-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .trust-badge {
+      position: absolute;
+      bottom: 20px;
+      left: -10px;
+      background: var(--brand-cream);
+      padding: 12px 24px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      gap: 10px;
       font-weight: 600;
-      transition: all 0.2s;
+      font-size: var(--fs-sm);
+      color: var(--brand-wood);
     }
-    .social-pill.fb:hover { border-color: var(--fb); color: var(--fb); }
-    .social-pill.tt:hover { border-color: var(--tt); color: #fff; background: #222; }
-    .social-pill.ig:hover { border-color: var(--ig); color: var(--ig); }
 
-    /* HERO */
-    .hero { padding: 60px 0 40px; text-align: center; }
-    .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.1; margin-bottom: 16px; font-weight: 800; }
-    .hero p { color: var(--muted); max-width: 700px; margin: 0 auto 24px; font-size: 1.1rem; }
-    
-    .hero-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--wa);
-      color: #0b1410;
-      font-weight: 700;
-      padding: 14px 28px;
-      border-radius: 8px;
-      font-size: 1rem;
-      transition: transform 0.2s, filter 0.2s;
+    /* --- VALUE PROPOSITION --- */
+    .value-props {
+      padding: var(--space-lg) 0;
+      background: var(--brand-wood-dark);
+      color: var(--brand-cream);
     }
-    .hero-cta:hover { filter: brightness(1.1); transform: translateY(-2px); }
 
-    /* FILTERS */
+    .value-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: var(--space-md);
+      text-align: center;
+    }
+
+    .value-item h3 {
+      color: var(--brand-gold);
+      font-size: var(--fs-lg);
+      margin-bottom: 8px;
+      font-family: system-ui, sans-serif;
+    }
+
+    .value-item p {
+      color: #b8a99a;
+      font-size: var(--fs-sm);
+    }
+
+    /* --- CATALOGUE SECTION --- */
+    .catalogue {
+      padding: var(--space-xl) 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: var(--space-lg);
+    }
+
+    .section-header h2 {
+      font-size: var(--fs-2xl);
+      margin-bottom: 8px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: var(--fs-base);
+    }
+
     .filters {
       display: flex;
-      gap: 10px;
       flex-wrap: wrap;
       justify-content: center;
-      margin: 40px 0 30px;
-      position: sticky;
-      top: 70px;
-      z-index: 40;
-      background: var(--bg);
-      padding: 10px 0;
+      gap: 12px;
+      margin-bottom: var(--space-lg);
     }
 
     .filter-btn {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 10px 20px;
-      border-radius: 999px;
+      background: transparent;
+      border: 1px solid rgba(74, 55, 40, 0.2);
+      color: var(--text-main);
+      padding: 10px 24px;
+      border-radius: 50px;
+      font-size: var(--fs-sm);
+      font-weight: 600;
       cursor: pointer;
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: all 0.2s;
+      transition: var(--transition);
+      font-family: system-ui, sans-serif;
     }
-    .filter-btn:hover { border-color: var(--gold); }
-    .filter-btn.active { background: var(--gold); color: #111317; border-color: var(--gold); font-weight: 700; }
 
-    /* GRID & CARDS */
-    .grid {
+    .filter-btn:hover {
+      border-color: var(--brand-gold);
+      color: var(--brand-gold);
+    }
+
+    .filter-btn.active {
+      background: var(--brand-wood);
+      color: var(--brand-cream);
+      border-color: var(--brand-wood);
+    }
+
+    .product-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 24px;
-      padding-bottom: 60px;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: var(--space-md);
     }
 
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
+    .product-card {
+      background: #fff;
+      border-radius: var(--radius-lg);
       overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
       display: flex;
       flex-direction: column;
-      transition: transform 0.2s, border-color 0.2s;
+      border: 1px solid rgba(0,0,0,0.03);
     }
-    .card:hover { transform: translateY(-4px); border-color: var(--gold); }
 
-    .card-img { width: 100%; height: 220px; object-fit: cover; background: var(--surface-2); }
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-hover);
+    }
 
-    .card-body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+    .product-img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      background: var(--brand-sage-light);
+    }
 
-    .badge {
-      align-self: flex-start;
-      font-size: 0.7rem;
+    .product-info {
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .product-category {
+      font-size: var(--fs-xs);
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--gold);
-      background: rgba(212, 175, 55, 0.15);
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
+      letter-spacing: 0.1em;
+      color: var(--brand-gold);
       font-weight: 700;
+      margin-bottom: 8px;
+      font-family: system-ui, sans-serif;
     }
 
-    .card-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; }
-    .card-desc { color: var(--muted); font-size: 0.9rem; margin-bottom: 16px; flex-grow: 1; }
-
-    .specs {
-      font-size: 0.85rem;
-      color: #d1d5db;
-      background: var(--surface-2);
-      padding: 12px;
-      border-radius: 8px;
-      margin-bottom: 18px;
-      line-height: 1.5;
+    .product-title {
+      font-size: var(--fs-xl);
+      margin-bottom: 8px;
     }
 
-    .card-footer { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .price { font-weight: 800; font-size: 1rem; color: var(--text); }
+    .product-desc {
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
+      margin-bottom: var(--space-md);
+      flex-grow: 1;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+      padding-top: var(--space-sm);
+      border-top: 1px solid rgba(0,0,0,0.05);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .price {
+      font-weight: 700;
+      font-size: var(--fs-base);
+      color: var(--brand-wood);
+    }
 
     .wa-btn {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      background: var(--wa);
-      color: #0b1410;
-      font-weight: 700;
-      font-size: 0.85rem;
+      gap: 8px;
+      background: var(--wa-green);
+      color: #fff;
       padding: 10px 18px;
-      border-radius: 8px;
-      transition: filter 0.2s;
-      white-space: nowrap;
+      border-radius: var(--radius-md);
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      transition: var(--transition);
+      font-family: system-ui, sans-serif;
     }
-    .wa-btn:hover { filter: brightness(1.1); }
 
-    /* SOCIAL FEED SECTION */
-    .social-section { padding: 60px 0; border-top: 1px solid var(--border); background: var(--surface); }
-    .social-section h2 { text-align: center; margin-bottom: 10px; font-size: 1.8rem; }
-    .social-section > .container > p { text-align: center; color: var(--muted); margin-bottom: 40px; }
+    .wa-btn:hover {
+      background: var(--wa-hover);
+      transform: scale(1.02);
+    }
 
-    .social-layout {
+    /* --- SOCIAL & CANVA SECTION --- */
+    .connect-section {
+      padding: var(--space-xl) 0;
+      background: var(--brand-sage-light);
+    }
+
+    .connect-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 30px;
-      align-items: start;
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
     }
 
-    @media (max-width: 768px) { .social-layout { grid-template-columns: 1fr; } }
-
-    .social-card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
+    @media (min-width: 992px) {
+      .connect-grid { grid-template-columns: 1fr 1fr; }
     }
 
-    .social-card h3 { margin-bottom: 16px; font-size: 1.1rem; display: flex; align-items: center; gap: 8px; }
+    .connect-card {
+      background: #fff;
+      padding: var(--space-md);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
 
-    /* Facebook Plugin Container */
-    .fb-container { overflow: hidden; border-radius: 8px; }
-    .fb-page { width: 100% !important; }
+    .connect-card h3 {
+      font-size: var(--fs-xl);
+      margin-bottom: var(--space-sm);
+      font-family: system-ui, sans-serif;
+    }
 
-    .social-links-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
-    .social-links-list li a {
+    .social-links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .social-link {
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 14px 18px;
-      background: var(--surface-2);
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      transition: border-color 0.2s, transform 0.2s;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--brand-cream);
+      border: 1px solid rgba(0,0,0,0.05);
+      transition: var(--transition);
       font-weight: 600;
+      font-size: var(--fs-sm);
     }
-    .social-links-list li a:hover { border-color: var(--gold); transform: translateX(4px); }
 
-    .canva-cta {
+    .social-link:hover {
+      background: var(--brand-sage-light);
+      border-color: var(--brand-sage);
+    }
+
+    .canva-btn {
       display: block;
       text-align: center;
+      background: var(--brand-wood);
+      color: var(--brand-cream);
       padding: 14px;
-      background: linear-gradient(135deg, #00c4cc, #7d2ae8);
-      color: #fff;
-      font-weight: 700;
-      border-radius: 10px;
-      margin-top: 16px;
-      transition: filter 0.2s;
+      border-radius: var(--radius-md);
+      margin-bottom: 12px;
+      font-weight: 600;
+      font-size: var(--fs-sm);
+      transition: var(--transition);
     }
-    .canva-cta:hover { filter: brightness(1.1); }
 
-    /* FOOTER */
-    footer { border-top: 1px solid var(--border); padding: 40px 0; color: var(--muted); font-size: 0.9rem; }
-    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .canva-btn:hover {
+      background: var(--brand-gold);
+      color: var(--brand-wood-dark);
+    }
 
+    /* --- FOOTER --- */
+    footer {
+      background: var(--brand-wood-dark);
+      color: var(--brand-cream);
+      padding: var(--space-md) 0;
+      text-align: center;
+      font-size: var(--fs-sm);
+    }
+
+    footer a { color: var(--brand-gold); }
+
+    /* --- FLOATING WHATSAPP --- */
     .wa-float {
       position: fixed;
-      bottom: 24px;
-      right: 24px;
-      background: var(--wa);
-      color: #0b1410;
-      width: 56px;
-      height: 56px;
+      bottom: 30px;
+      right: 30px;
+      background: var(--wa-green);
+      color: #fff;
+      width: 60px;
+      height: 60px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
-      z-index: 100;
-      transition: transform 0.2s;
+      box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+      z-index: 1000;
+      transition: var(--transition);
     }
-    .wa-float:hover { transform: scale(1.1); }
-    .wa-float svg { width: 30px; height: 30px; fill: currentColor; }
 
-    @media (max-width: 600px) {
-      .hero { padding: 40px 0 20px; }
-      .filters { top: 60px; }
-      .card-footer { flex-direction: column; align-items: stretch; }
-      .wa-btn { text-align: center; }
+    .wa-float:hover {
+      transform: scale(1.1) translateY(-5px);
+      background: var(--wa-hover);
     }
+
+    .wa-float svg { width: 32px; height: 32px; fill: currentColor; }
   </style>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
 </head>
 <body>
 
+  <!-- HEADER -->
   <header>
     <div class="container nav">
-      <a href="#" class="brand">The Heritage Interiors</a>
+      <a href="#" class="brand-wrapper">
+        <img src="https://i.postimg.cc/6pfHTBnb/764881288-122114354949313702-6698520272344866024-n.webp" alt="The Heritage Interiors Logo" class="brand-logo" />
+        <span class="brand-text brand-font">Heritage Interiors</span>
+      </a>
       <div class="nav-links">
         <a href="#catalogue">Catalogue</a>
-        <a href="#social-feed">Recent Posts</a>
-        <a href="https://www.facebook.com/heritageinterios" target="_blank" rel="noopener" class="social-pill fb">Facebook</a>
-        <a href="https://www.tiktok.com/@t_gk001" target="_blank" rel="noopener" class="social-pill tt">TikTok</a>
-        <a href="https://www.instagram.com/the_heritageinteriors" target="_blank" rel="noopener" class="social-pill ig">Instagram</a>
+        <a href="#connect">Catalogues & Socials</a>
+        <a href="https://wa.me/254727211191" target="_blank" class="wa-btn" style="color: white;">WhatsApp Us</a>
       </div>
     </div>
   </header>
 
-  <main>
-    <section class="container hero">
-      <h1>Furniture & Décor for Every Room</h1>
-      <p>Browse our curated collection of dining sets, beds, sofas, lighting, and floral décor. Handcrafted quality with custom finishes to match your space.</p>
-      <a href="https://wa.me/254727211191?text=Hello%20The%20Heritage%20Interiors%2C%20I%20would%20like%20to%20enquire%20about%20your%20furniture%20collection." target="_blank" rel="noopener" class="hero-cta">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-        Chat on WhatsApp
-      </a>
-    </section>
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <h1>Elevate Your Space with <span>Custom Furniture</span></h1>
+        <p>Nairobi's remote-first furniture & interior design brand. We bring your custom or ready-made pieces to life through trusted partner workshops. Simple, seamless, built around you.</p>
+        <a href="https://wa.me/254727211191?text=Hello%20Heritage%20Interiors%2C%20I%20would%20like%20to%20discuss%20a%20custom%20furniture%20project." target="_blank" class="wa-btn" style="padding: 16px 32px; font-size: var(--fs-base);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Start Your Design
+        </a>
+      </div>
+      <div class="hero-image-wrapper">
+        <!-- Using your specified cover image -->
+        <img src="https://i.postimg.cc/K8kVY6Q6/Gemini-Generated-Image-6klrmf6klrmf6klr.webp" alt="The Heritage Interiors Premium Living Room Setup" />
+        <div class="trust-badge">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="var(--brand-gold)"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          Premium Quality
+        </div>
+      </div>
+    </div>
+  </section>
 
+  <!-- VALUE PROPS -->
+  <section class="value-props">
+    <div class="container value-grid">
+      <div class="value-item">
+        <h3>Remote-First Convenience</h3>
+        <p>No showroom needed. We consult via WhatsApp and bring the designs to you.</p>
+      </div>
+      <div class="value-item">
+        <h3>Trusted Workshops</h3>
+        <p>We work with the best local artisans to craft high-quality, durable furniture.</p>
+      </div>
+      <div class="value-item">
+        <h3>Fully Customizable</h3>
+        <p>Choose your wood stains, fabrics, and dimensions. Built around your exact needs.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATALOGUE -->
+  <section id="catalogue" class="catalogue">
     <div class="container">
-      <div class="filters" role="group" aria-label="Filter furniture by category">
-        <button class="filter-btn active" data-filter="all">All Furniture</button>
+      <div class="section-header">
+        <h2>Our Collections</h2>
+        <p>Browse our curated pieces. Every item can be customized to your space.</p>
+      </div>
+
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">All Pieces</button>
         <button class="filter-btn" data-filter="dining">Dining Sets</button>
         <button class="filter-btn" data-filter="beds">Beds</button>
         <button class="filter-btn" data-filter="sofas">Sofas</button>
@@ -350,126 +592,96 @@
         <button class="filter-btn" data-filter="decor">Décor & Flowers</button>
       </div>
 
-      <section class="grid" id="catalog-grid"></section>
+      <div class="product-grid" id="product-grid">
+        <!-- Products injected via JS -->
+      </div>
     </div>
+  </section>
 
-    <section class="social-section" id="social-feed">
-      <div class="container">
-        <h2>Follow Our Work</h2>
-        <p>See our latest designs, customer deliveries, and behind-the-scenes content.</p>
-
-        <div class="social-layout">
-          <!-- Facebook Feed (Recent Posts) -->
-          <div class="social-card">
-            <h3>📘 Recent Facebook Posts</h3>
-            <div class="fb-container">
-              <!-- Facebook Page Plugin -->
-              <div id="fb-root"></div>
-              <div class="fb-page" 
-                data-href="https://www.facebook.com/heritageinterios" 
-                data-tabs="timeline" 
-                data-width="500" 
-                data-height="400" 
-                data-small-header="false" 
-                data-adapt-container-width="true" 
-                data-hide-cover="false" 
-                data-show-facepile="true">
-                <blockquote cite="https://www.facebook.com/heritageinterios" class="fb-xfbml-parse-ignore">
-                  <a href="https://www.facebook.com/heritageinterios">The Heritage Interiors</a>
-                </blockquote>
-              </div>
-            </div>
-            <a href="https://www.facebook.com/heritageinterios" target="_blank" rel="noopener" class="canva-cta" style="background: var(--fb);">View Full Facebook Page</a>
-          </div>
-
-          <!-- Other Social Links & Canva -->
-          <div class="social-card">
-            <h3>🔗 Connect & Browse Catalogues</h3>
-            <ul class="social-links-list">
-              <li><a href="https://www.tiktok.com/@t_gk001" target="_blank" rel="noopener">🎵 TikTok — @t_gk001 (Videos & Reels)</a></li>
-              <li><a href="https://www.instagram.com/the_heritageinteriors" target="_blank" rel="noopener">📸 Instagram — @the_heritageinteriors</a></li>
-            </ul>
-            
-            <h3 style="margin-top: 24px;">📑 Full Canva Catalogues</h3>
-            <a href="https://canva.link/cr70tvr0smul46e" target="_blank" rel="noopener" class="canva-cta">View Dining Sets Catalogue (Canva)</a>
-            <a href="https://canva.link/cr70tvr0smul46e" target="_blank" rel="noopener" class="canva-cta">View Beds Catalogue (Canva)</a>
-            <a href="https://canva.link/jjex4b41m829sbr" target="_blank" rel="noopener" class="canva-cta">View Lighting & Lampshades (Canva)</a>
-            
-            <p style="margin-top: 16px; font-size: 0.85rem; color: var(--muted);">Note: The Canva links above open the full design. For direct enquiries, please use the WhatsApp buttons on each product card.</p>
-          </div>
+  <!-- CONNECT / CANVA / SOCIALS -->
+  <section id="connect" class="connect-section">
+    <div class="container connect-grid">
+      
+      <!-- Social Feed & Links -->
+      <div class="connect-card">
+        <h3>See Our Latest Work</h3>
+        <p style="color: var(--text-muted); margin-bottom: 20px; font-size: var(--fs-sm);">Follow us for behind-the-scenes, new arrivals, and design inspiration.</p>
+        <div class="social-links">
+          <a href="https://www.facebook.com/heritageinterios" target="_blank" class="social-link">
+            <span style="font-size: 1.5rem;">📘</span> Facebook Page
+          </a>
+          <a href="https://www.instagram.com/the_heritageinteriors" target="_blank" class="social-link">
+            <span style="font-size: 1.5rem;">📸</span> Instagram (@the_heritageinteriors)
+          </a>
+          <a href="https://www.tiktok.com/@t_gk001" target="_blank" class="social-link">
+            <span style="font-size: 1.5rem;">🎵</span> TikTok (@t_gk001)
+          </a>
         </div>
       </div>
-    </section>
-  </main>
 
+      <!-- Full Canva Catalogues -->
+      <div class="connect-card">
+        <h3>Full Digital Catalogues</h3>
+        <p style="color: var(--text-muted); margin-bottom: 20px; font-size: var(--fs-sm);">Browse our complete Canva catalogues for detailed dimensions, pricing, and high-res images.</p>
+        
+        <a href="https://canva.link/cr70tvr0smul46e" target="_blank" class="canva-btn">View Dining Sets Catalogue (Canva)</a>
+        <a href="https://canva.link/cr70tvr0smul46e" target="_blank" class="canva-btn">View Beds Catalogue (Canva)</a>
+        <a href="https://canva.link/jjex4b41m829sbr" target="_blank" class="canva-btn">View Lighting & Lampshades (Canva)</a>
+        
+        <p style="margin-top: 16px; font-size: var(--fs-xs); color: var(--text-muted); text-align: center;">Don't see what you want? <a href="https://wa.me/254727211191" target="_blank" style="color: var(--brand-gold); font-weight: 700;">Message us on WhatsApp</a> for custom requests.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
   <footer>
-    <div class="container footer-inner">
-      <span>&copy; 2025 The Heritage Interiors — Custom & Ready Furniture</span>
-      <a href="https://wa.me/254727211191" target="_blank" rel="noopener" style="color: var(--wa); font-weight: 600;">WhatsApp: 0727 211 191</a>
+    <div class="container">
+      <p>&copy; 2025 The Heritage Interiors — Nairobi, Kenya.</p>
+      <p style="margin-top: 8px;">Call/WhatsApp: <a href="https://wa.me/254727211191">0727 211 191</a></p>
     </div>
   </footer>
 
-  <!-- Floating WhatsApp Button -->
-  <a href="https://wa.me/254727211191?text=Hello%20The%20Heritage%20Interiors%2C%20I%20am%20interested%20in%20your%20furniture." target="_blank" rel="noopener" class="wa-float" aria-label="Chat on WhatsApp">
+  <!-- Floating WhatsApp -->
+  <a href="https://wa.me/254727211191?text=Hello%20Heritage%20Interiors%2C%20I%20saw%20your%20website%20and%20I'm%20interested%20in%20your%20furniture." target="_blank" class="wa-float" aria-label="Chat on WhatsApp">
     <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
   </a>
 
-  <!-- Facebook SDK -->
-  <div id="fb-root"></div>
-  <script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v18.0" nonce="randomnonce"></script>
-
+  <!-- JAVASCRIPT -->
   <script>
-    const WHATSAPP_NUMBER = "254727211191"; // 0727211191
+    const WHATSAPP_NUMBER = "254727211191";
 
-    // PRODUCT DATA - Replace image paths with your actual files
+    // PRODUCT DATA (Replace with actual images when ready)
     const PRODUCTS = [
-      // DINING
-      { id: "d1", category: "dining", badge: "6-Seater • Top Seller", name: "Classic Hardwood 6-Seater", description: "Timeless solid wood table with 6 upholstered chairs.", specs: "~1.8m × 0.9m • Solid wood • Fabric/leatherette", price: "From KSh 75,000", image: "images/dining-1.jpg" },
-      { id: "d2", category: "dining", badge: "4-Seater • Apartment Fit", name: "Compact Pedestal Set", description: "Space-saving round silhouette for modern apartments.", specs: "~1.0m dia. • Cushioned seats • Custom stain", price: "From KSh 45,000", image: "images/dining-2.jpg" },
-      { id: "d3", category: "dining", badge: "8-Seater • Grand", name: "Grand Statement 8-Seater", description: "Generous proportions for large homes and gatherings.", specs: "~2.4m × 1.0m • Heavy base • Custom finish", price: "From KSh 125,000", image: "images/dining-3.jpg" },
-      
-      // BEDS
-      { id: "b1", category: "beds", badge: "5x6 • Upholstered", name: "Upholstered Platform Bed", description: "Luxurious padded headboard with solid wood frame.", specs: "5x6 ft • Fabric/leather • Custom colors", price: "From KSh 55,000", image: "images/bed-1.jpg" },
-      { id: "b2", category: "beds", badge: "6x6 • Wooden", name: "Classic Wooden Bed Frame", description: "Sturdy mahogany finish with slatted base.", specs: "6x6 ft • Mahogany/Pine • Orthopedic support", price: "From KSh 48,000", image: "images/bed-2.jpg" },
-
-      // SOFAS
-      { id: "s1", category: "sofas", badge: "L-Shape • Family", name: "L-Shape Fabric Sofa", description: "Spacious corner sofa with removable covers.", specs: "3.2m × 2.0m • 6 Seater • Grey/Beige", price: "From KSh 85,000", image: "images/sofa-1.jpg" },
-      { id: "s2", category: "sofas", badge: "3-Seater • Leatherette", name: "Modern Leatherette Sofa", description: "Sleek profile with easy-clean leatherette finish.", specs: "2.1m • 3 Seater • Black/Brown", price: "From KSh 42,000", image: "images/sofa-2.jpg" },
-
-      // LIGHTING
-      { id: "l1", category: "lighting", badge: "Pendant • Brass", name: "Brass Pendant Light", description: "Elegant hanging pendant for dining or kitchen islands.", specs: "Adjustable height • E27 bulb • Brass finish", price: "From KSh 8,500", image: "images/light-1.jpg" },
-      { id: "l2", category: "lighting", badge: "Floor Lamp • Fabric", name: "Fabric Shade Floor Lamp", description: "Soft ambient lighting with a sturdy tripod base.", specs: "1.6m height • Fabric shade • Foot switch", price: "From KSh 12,000", image: "images/light-2.jpg" },
-
-      // DECOR
-      { id: "dc1", category: "decor", badge: "Floral • Artificial", name: "Artificial Floral Arrangement", description: "Low-maintenance floral centerpiece for tables and consoles.", specs: "Ceramic vase included • 45cm height", price: "From KSh 6,500", image: "images/decor-1.jpg" },
-      { id: "dc2", category: "decor", badge: "Wall Art • Set", name: "Framed Wall Art Set", description: "Set of 3 abstract prints with wooden frames.", specs: "A3 size • 3 pieces • Ready to hang", price: "From KSh 9,000", image: "images/decor-2.jpg" }
+      { id: "d1", category: "dining", badge: "Top Seller", name: "Classic Hardwood 6-Seater", description: "Timeless solid wood table with 6 upholstered chairs.", price: "From KSh 75,000", image: "https://i.postimg.cc/K8kVY6Q6/Gemini-Generated-Image-6klrmf6klrmf6klr.webp" },
+      { id: "d2", category: "dining", badge: "Apartment Fit", name: "Compact Pedestal Set", description: "Space-saving round silhouette for modern apartments.", price: "From KSh 45,000", image: "https://i.postimg.cc/K8kVY6Q6/Gemini-Generated-Image-6klrmf6klrmf6klr.webp" },
+      { id: "b1", category: "beds", badge: "Upholstered", name: "Luxury Platform Bed", description: "Luxurious padded headboard with solid wood frame.", price: "From KSh 55,000", image: "https://i.postimg.cc/K8kVY6Q6/Gemini-Generated-Image-6klrmf6klrmf6klr.webp" },
+      { id: "s1", category: "sofas", badge: "Family", name: "L-Shape Fabric Sofa", description: "Spacious corner sofa with removable covers.", price: "From KSh 85,000", image: "https://i.postimg.cc/K8kVY6Q6/Gemini-Generated-Image-6klrmf6klrmf6klr.webp" },
+      { id: "l1", category: "lighting", badge: "Brass", name: "Brass Pendant Light", description: "Elegant hanging pendant for dining or kitchen islands.", price: "From KSh 8,500", image: "https://i.postimg.cc/K8kVY6Q6/Gemini-Generated-Image-6klrmf6klrmf6klr.webp" },
+      { id: "dc1", category: "decor", badge: "Floral", name: "Artificial Floral Arrangement", description: "Low-maintenance floral centerpiece for tables.", price: "From KSh 6,500", image: "https://i.postimg.cc/K8kVY6Q6/Gemini-Generated-Image-6klrmf6klrmf6klr.webp" }
     ];
 
     function buildWhatsAppUrl(item) {
-      const message = `Hello The Heritage Interiors, I am interested in "${item.name}" (${item.badge}, ${item.price}). Please share more details on customization and delivery.`;
+      const message = `Hello The Heritage Interiors, I am interested in "${item.name}" (${item.price}). Please share more details on customization and delivery.`;
       return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
     }
 
     function renderCards(filter = "all") {
-      const grid = document.getElementById("catalog-grid");
+      const grid = document.getElementById("product-grid");
       const filtered = filter === "all" ? PRODUCTS : PRODUCTS.filter((item) => item.category === filter);
 
-      if (filtered.length === 0) {
-        grid.innerHTML = `<p style="text-align:center; grid-column:1/-1; color:var(--muted);">No items in this category yet. Please enquire on WhatsApp.</p>`;
-        return;
-      }
-
       grid.innerHTML = filtered.map(item => `
-        <article class="card">
-          <img src="${item.image}" alt="${item.name}" class="card-img" loading="lazy" onerror="this.src='https://placehold.co/600x400/1f242e/d4af37?text=Heritage+Interiors'" />
-          <div class="card-body">
-            <span class="badge">${item.badge}</span>
-            <h2 class="card-title">${item.name}</h2>
-            <p class="card-desc">${item.description}</p>
-            <div class="specs">${item.specs}</div>
-            <div class="card-footer">
+        <article class="product-card">
+          <img src="${item.image}" alt="${item.name}" class="product-img" loading="lazy" />
+          <div class="product-info">
+            <span class="product-category">${item.badge}</span>
+            <h3 class="product-title">${item.name}</h3>
+            <p class="product-desc">${item.description}</p>
+            <div class="product-footer">
               <span class="price">${item.price}</span>
-              <a href="${buildWhatsAppUrl(item)}" target="_blank" rel="noopener" class="wa-btn">Enquire on WhatsApp</a>
+              <a href="${buildWhatsAppUrl(item)}" target="_blank" class="wa-btn">
+                Enquire
+              </a>
             </div>
           </div>
         </article>
