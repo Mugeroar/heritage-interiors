@@ -1,0 +1,92 @@
+[
+  {
+    "id": "p1",
+    "category": "dining",
+    "badge": "Top Seller",
+    "name": "Classic Hardwood 6-Seater",
+    "description": "Timeless solid wood dining table accompanied by 6 fully upholstered chairs. Perfect for family meals and hosting guests.",
+    "price": "From KSh 75,000",
+    "image": "https://i.postimg.cc/K8kVY6Q6/Gemini-Generated-Image-6klrmf6klrmf6klr.webp"
+  },
+  {
+    "id": "p2",
+    "category": "dining",
+    "badge": "Apartment Fit",
+    "name": "Compact Pedestal Set",
+    "description": "Space-saving round silhouette ideal for modern apartments and cosy dining nooks. Features cushioned seating.",
+    "price": "From KSh 45,000",
+    "image": "https://i.postimg.cc/K8kVY6Q6/Gemini-Generated-Image-6klrmf6klrmf6klr.webp"
+  },
+  {
+    "id": "p3",
+    "category": "beds",
+    "badge": "Upholstered",
+    "name": "Luxury Platform Bed",
+    "description": "Luxurious padded headboard with a solid wood frame. Available in various fabric and leatherette finishes.",
+    "price": "From KSh 55,000",
+    "image": "https://i.postimg.cc/K8kVY6Q6/Gemini-Generated-Image-6klrmf6klrmf6klr.webp"
+  },
+  {
+    "id": "p4",
+    "category": "beds",
+    "badge": "Classic Wood",
+    "name": "Mahogany 6x6 Bed Frame",
+    "description": "Sturdy mahogany finish bed frame with slatted base for orthopedic support and long-lasting durability.",
+    "price": "From KSh 48,000",
+    "image": "https://i.postimg.cc/K8kVY6Q6/Gemini-Generated-Image-6klrmf6klrmf6klr.webp"
+  },
+  {
+    "id": "p5",
+    "category": "sofas",
+    "badge": "Family Size",
+    "name": "L-Shape Fabric Sofa",
+    "description": "Spacious corner sofa with removable covers. The perfect centerpiece for your living room, seating up to 6 people.",
+    "price": "From KSh 85,000",
+    "image": "https://i.postimg.cc/K8kVY6Q6/Gemini-Generated-Image-6klrmf6klrmf6klr.webp"
+  },
+  {
+    "id": "p6",
+    "category": "sofas",
+    "badge": "Modern",
+    "name": "Leatherette 3-Seater",
+    "description": "Sleek profile with an easy-clean leatherette finish. Contemporary design suitable for both homes and offices.",
+    "price": "From KSh 42,000",
+    "image": "https://i.postimg.cc/K8kVY6Q6/Gemini-Generated-Image-6klrmf6klrmf6klr.webp"
+  },
+  {
+    "id": "p7",
+    "category": "lighting",
+    "badge": "Brass Finish",
+    "name": "Antique Brass Pendant",
+    "description": "Elegant hanging pendant light. Ideal for illuminating dining tables or kitchen islands with a warm, premium glow.",
+    "price": "From KSh 8,500",
+    "image": "https://i.postimg.cc/K8kVY6Q6/Gemini-Generated-Image-6klrmf6klrmf6klr.webp"
+  },
+  {
+    "id": "p8",
+    "category": "lighting",
+    "badge": "Floor Lamp",
+    "name": "Fabric Shade Tripod Lamp",
+    "description": "Soft ambient lighting with a sturdy wooden tripod base and a premium fabric shade. Perfect for reading corners.",
+    "price": "From KSh 12,000",
+    "image": "https://i.postimg.cc/K8kVY6Q6/Gemini-Generated-Image-6klrmf6klrmf6klr.webp"
+  },
+  {
+    "id": "p9",
+    "category": "decor",
+    "badge": "Floral",
+    "name": "Artificial Floral Arrangement",
+    "description": "Low-maintenance floral centerpiece for tables and consoles. Includes a premium ceramic vase.",
+    "price": "From KSh 6,500",
+    "image": "https://i.postimg.cc/K8kVY6Q6/Gemini-Generated-Image-6klrmf6klrmf6klr.webp"
+  },
+  {
+    "id": "p10",
+    "category": "decor",
+    "badge": "Wall Art",
+    "name": "Framed Botanical Prints",
+    "description": "Set of 3 abstract botanical prints with wooden frames. Ready to hang and instantly elevate any room.",
+    "price": "From KSh 9,000",
+    "image": "https://i.postimg.cc/K8kVY6Q6/Gemini-Generated-Image-6klrmf6klrmf6klr.webp"
+  }
+]
