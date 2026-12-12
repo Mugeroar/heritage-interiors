@@ -472,7 +472,31 @@
   </div>
 
   <!-- JAVASCRIPT -->
-  <script>
+    <script>
+    // Fallback data in case fetch fails (e.g., when opening locally without a server)
+    const FALLBACK_PRODUCTS = [
+      {
+        "id": "p1",
+        "category": "dining",
+        "badge": "Top Seller",
+        "name": "Classic Hardwood 6-Seater",
+        "description": "Timeless solid wood dining table accompanied by 6 fully upholstered chairs. Perfect for family meals and hosting guests.",
+        "price": "From KSh 75,000",
+        "image": "https://i.postimg.cc/K8kVY6Q6/Gemini-Generated-Image-6klrmf6klrmf6klr.webp",
+        "locations": ["nairobi"]
+      },
+      {
+        "id": "p1797078297355",
+        "category": "dining",
+        "badge": "New",
+        "name": "Heritage Flat Dining Set",
+        "description": "Made of real Mahoganny",
+        "price": "From Ksh 52000",
+        "image": "https://i.postimg.cc/K8kVY6Q6/Gemini-Generated-Image-6klrmf6klrmf6klr.webp", // Note: Using placeholder for the broken GitHub link
+        "locations": ["mombasa"]
+      }
+    ];
+
     let allProducts = [];
     let allLocations = [];
     let currentLocation = null;
@@ -482,21 +506,33 @@
       try {
         // Load Locations
         const locRes = await fetch('locations.json');
+        if (!locRes.ok) throw new Error("Locations fetch failed");
         allLocations = await locRes.json();
         
         // Load Products
         const prodRes = await fetch('products.json');
+        if (!prodRes.ok) throw new Error("Products fetch failed");
         allProducts = await prodRes.json();
 
-        // Check if user already selected a location
-        const savedLoc = localStorage.getItem('heritage_location');
-        if (savedLoc && allLocations.find(l => l.id === savedLoc)) {
-          setLocation(savedLoc);
-        } else {
-          showLocationModal();
-        }
       } catch (error) {
-        console.error("Error loading data:", error);
+        console.warn("Fetch failed (likely due to local file permissions). Using fallback data.", error);
+        
+        // Fallback locations
+        allLocations = [
+          { "id": "nairobi", "name": "Nairobi", "description": "Same-day delivery & consultations available.", "contactName": "Nairobi Team", "whatsapp": "254727211191" },
+          { "id": "mombasa", "name": "Mombasa", "description": "Nationwide delivery with trusted coastal partners.", "contactName": "Coastal Manager", "whatsapp": "254712345678" }
+        ];
+        
+        // Fallback products
+        allProducts = FALLBACK_PRODUCTS;
+      }
+
+      // Check if user already selected a location
+      const savedLoc = localStorage.getItem('heritage_location');
+      if (savedLoc && allLocations.find(l => l.id === savedLoc)) {
+        setLocation(savedLoc);
+      } else {
+        showLocationModal();
       }
     }
 
@@ -542,18 +578,6 @@
     }
 
     function updateWhatsAppLinks() {
-      // Update all "Enquire" buttons and the main nav button
-      document.querySelectorAll('.wa-btn').forEach(btn => {
-        // Skip bot buttons or submit buttons that handle their own logic
-        if (btn.type === 'submit' || btn.onclick) return; 
-        
-        // If it's a product enquire link, we update it
-        if (btn.tagName === 'A' && btn.href.includes('wa.me')) {
-          // We will handle this in the render loop
-        }
-      });
-      
-      // Update Nav "WhatsApp Us" button
       const navBtn = document.querySelector('.nav-links .wa-btn');
       if(navBtn) {
         navBtn.onclick = () => openDesignModal();
