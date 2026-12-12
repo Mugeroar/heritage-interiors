@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   
-  <!-- SEO Meta Tags -->
   <title>The Heritage Interiors | Premium Custom Furniture in Nairobi</title>
   <meta name="description" content="Discover custom, premium furniture in Nairobi. We design dining sets, beds, sofas, lighting, and decor. No showroom needed — we bring your dream space to life via WhatsApp." />
   
@@ -46,8 +45,9 @@
       --text-muted: #665c54;
       --wa-green: #25d366;
       --wa-hover: #1ebe5d;
+      --fb-blue: #1877f2;
+      --ig-gradient: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
 
-      /* Typography */
       --fs-xs: clamp(0.6rem, 0.55rem + 0.2vw, 0.75rem);
       --fs-sm: clamp(0.75rem, 0.7rem + 0.25vw, 0.9rem);
       --fs-base: clamp(0.85rem, 0.8rem + 0.25vw, 1rem);
@@ -56,13 +56,11 @@
       --fs-2xl: clamp(1.6rem, 1.3rem + 1.2vw, 2.5rem);
       --fs-3xl: clamp(2rem, 1.6rem + 1.8vw, 3.2rem);
 
-      /* Spacing */
       --space-sm: 0.75rem;
       --space-md: 1.5rem;
       --space-lg: 3rem;
       --space-xl: 5rem;
 
-      /* Effects */
       --radius-md: 8px;
       --radius-lg: 16px;
       --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
@@ -71,7 +69,6 @@
       --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
-    /* --- RESET & BASE --- */
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     
@@ -94,7 +91,6 @@
 
     a { color: inherit; text-decoration: none; }
     img { max-width: 100%; display: block; }
-
     .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 var(--space-md); }
 
     /* --- HEADER --- */
@@ -104,12 +100,10 @@
       backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(44, 33, 24, 0.05);
     }
-
     .nav { display: flex; align-items: center; justify-content: space-between; min-height: 70px; }
     .brand-wrapper { display: flex; align-items: center; gap: 10px; }
     .brand-logo { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--brand-gold); }
     .brand-text { font-size: var(--fs-lg); letter-spacing: 0.05em; text-transform: uppercase; color: var(--brand-wood); }
-    
     .nav-links { display: none; align-items: center; gap: var(--space-md); font-size: var(--fs-sm); font-weight: 500; }
     @media (min-width: 768px) { .nav-links { display: flex; } }
     .nav-links a:hover { color: var(--brand-gold); }
@@ -120,14 +114,11 @@
       background: linear-gradient(135deg, var(--brand-sage-light) 0%, var(--brand-cream) 100%);
       display: flex; align-items: center;
     }
-
     .hero-grid { display: grid; grid-template-columns: 1fr; gap: var(--space-md); align-items: center; }
     @media (min-width: 992px) { .hero-grid { grid-template-columns: 1fr 1fr; gap: var(--space-lg); } }
-
     .hero-content h1 { font-size: var(--fs-3xl); margin-bottom: var(--space-sm); }
     .hero-content h1 span { color: var(--brand-gold); font-style: italic; }
     .hero-content p { font-size: var(--fs-base); color: var(--text-muted); margin-bottom: var(--space-md); max-width: 95%; }
-
     .hero-image-wrapper { position: relative; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-md); aspect-ratio: 4/3; }
     .hero-image-wrapper img { width: 100%; height: 100%; object-fit: cover; }
 
@@ -142,7 +133,6 @@
     .section-header { text-align: center; margin-bottom: var(--space-lg); }
     .section-header h2 { font-size: var(--fs-2xl); margin-bottom: 8px; }
     .section-header p { color: var(--text-muted); font-size: var(--fs-sm); }
-
     .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: var(--space-lg); }
     .filter-btn {
       background: transparent; border: 1px solid rgba(74, 55, 40, 0.2); color: var(--text-main);
@@ -152,38 +142,26 @@
     .filter-btn:hover { border-color: var(--brand-gold); color: var(--brand-gold); }
     .filter-btn.active { background: var(--brand-wood); color: var(--brand-cream); border-color: var(--brand-wood); }
 
-    /* --- PRODUCT GRID (STRICT 2 COLUMNS) --- */
+    /* --- PRODUCT GRID --- */
     .product-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
     @media (min-width: 768px) { .product-grid { gap: 25px; } }
-
-    /* --- PRODUCT CARDS --- */
     .product-card {
       background: #fff; border-radius: var(--radius-lg); overflow: hidden;
       box-shadow: var(--shadow-sm); transition: var(--transition);
       display: flex; flex-direction: column; border: 1px solid rgba(0,0,0,0.03);
     }
     .product-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
-
-    .product-img-wrapper {
-      position: relative; width: 100%; padding-top: 100%; overflow: hidden; cursor: pointer;
-    }
-    .product-img {
-      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-      object-fit: cover; background: var(--brand-sage-light); transition: transform 0.4s ease;
-    }
+    .product-img-wrapper { position: relative; width: 100%; padding-top: 100%; overflow: hidden; cursor: pointer; }
+    .product-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; background: var(--brand-sage-light); transition: transform 0.4s ease; }
     .product-card:hover .product-img { transform: scale(1.05); }
-
     .product-info { padding: 12px; display: flex; flex-direction: column; flex-grow: 1; }
     @media (min-width: 768px) { .product-info { padding: 20px; } }
-
     .product-category { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.05em; color: var(--brand-gold); font-weight: 700; margin-bottom: 4px; font-family: system-ui, sans-serif; }
     .product-title { font-size: var(--fs-base); margin-bottom: 4px; line-height: 1.3; }
     .product-desc { font-size: var(--fs-xs); color: var(--text-muted); margin-bottom: 10px; flex-grow: 1; line-height: 1.4; display: none; }
     @media (min-width: 500px) { .product-desc { display: block; } }
-
     .product-footer { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 10px; border-top: 1px solid rgba(0,0,0,0.05); flex-wrap: wrap; gap: 8px; }
     .price { font-weight: 700; font-size: var(--fs-sm); color: var(--brand-wood); }
-
     .wa-btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 4px;
       background: var(--wa-green); color: #fff; padding: 8px 12px; border-radius: var(--radius-md);
@@ -194,60 +172,53 @@
     .wa-btn:hover { background: var(--wa-hover); transform: translateY(-2px); }
 
     /* --- LIGHTBOX --- */
-    .lightbox {
-      display: none; position: fixed; z-index: 9999; top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(5px);
-      align-items: center; justify-content: center; padding: 20px;
-      opacity: 0; transition: opacity 0.3s ease;
-    }
+    .lightbox { display: none; position: fixed; z-index: 9999; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(5px); align-items: center; justify-content: center; padding: 20px; opacity: 0; transition: opacity 0.3s ease; }
     .lightbox.active { display: flex; opacity: 1; }
     .lightbox-img { max-width: 100%; max-height: 90vh; border-radius: var(--radius-md); box-shadow: 0 10px 30px rgba(0,0,0,0.5); transform: scale(0.95); transition: transform 0.3s ease; }
     .lightbox.active .lightbox-img { transform: scale(1); }
     .lightbox-close { position: absolute; top: 20px; right: 30px; color: #fff; font-size: 2.5rem; font-weight: 300; cursor: pointer; line-height: 1; transition: color 0.2s; }
     .lightbox-close:hover { color: var(--brand-gold); }
 
-    /* --- DESIGN REQUEST MODAL (POPUP FORM) --- */
-    .modal-overlay {
-      display: none; position: fixed; z-index: 10000; top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(44, 33, 24, 0.7); backdrop-filter: blur(4px);
-      align-items: center; justify-content: center; padding: 20px;
-      opacity: 0; transition: opacity 0.3s ease;
-    }
+    /* --- DESIGN REQUEST MODAL --- */
+    .modal-overlay { display: none; position: fixed; z-index: 10000; top: 0; left: 0; width: 100%; height: 100%; background: rgba(44, 33, 24, 0.7); backdrop-filter: blur(4px); align-items: center; justify-content: center; padding: 20px; opacity: 0; transition: opacity 0.3s ease; }
     .modal-overlay.active { display: flex; opacity: 1; }
-    
-    .modal-content {
-      background: #fff; width: 100%; max-width: 500px; border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-md); overflow: hidden; position: relative;
-      transform: translateY(20px); transition: transform 0.3s ease;
-      max-height: 90vh; overflow-y: auto;
-    }
+    .modal-content { background: #fff; width: 100%; max-width: 500px; border-radius: var(--radius-lg); box-shadow: var(--shadow-md); overflow: hidden; position: relative; transform: translateY(20px); transition: transform 0.3s ease; max-height: 90vh; overflow-y: auto; }
     .modal-overlay.active .modal-content { transform: translateY(0); }
-    
     .modal-header { background: var(--brand-wood-dark); padding: 20px; text-align: center; position: relative; }
     .modal-header h2 { color: var(--brand-gold); font-size: var(--fs-xl); margin-bottom: 4px; font-family: 'Playfair Display', serif; }
     .modal-header p { color: #b8a99a; font-size: var(--fs-xs); }
     .modal-close { position: absolute; top: 15px; right: 15px; color: #fff; font-size: 1.5rem; cursor: pointer; background: none; border: none; }
     .modal-close:hover { color: var(--brand-gold); }
-    
     .modal-body { padding: 20px; }
     .form-group { margin-bottom: 15px; }
     .form-group label { display: block; font-size: var(--fs-xs); font-weight: 600; color: var(--brand-wood); margin-bottom: 4px; }
-    .form-group input, .form-group select, .form-group textarea {
-      width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: var(--radius-md);
-      font-family: inherit; font-size: var(--fs-sm); background: var(--brand-cream); outline: none;
-    }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: var(--radius-md); font-family: inherit; font-size: var(--fs-sm); background: var(--brand-cream); outline: none; }
     .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--brand-gold); background: #fff; }
     .form-group textarea { resize: vertical; min-height: 80px; }
     
-    /* --- SOCIAL & CANVA SECTION --- */
+    /* --- CONNECT SECTION (Instagram) --- */
     .connect-section { padding: var(--space-lg) 0; background: var(--brand-sage-light); }
     .connect-grid { display: grid; grid-template-columns: 1fr; gap: var(--space-md); }
     @media (min-width: 768px) { .connect-grid { grid-template-columns: 1fr 1fr; } }
-    .connect-card { background: #fff; padding: var(--space-md); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
+    .connect-card { background: #fff; padding: var(--space-md); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); overflow: hidden;}
     .connect-card h3 { font-size: var(--fs-xl); margin-bottom: 8px; font-family: system-ui, sans-serif; }
+    
+    /* Social Links */
     .social-links { display: flex; flex-direction: column; gap: 10px; }
-    .social-link { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: var(--radius-md); background: var(--brand-cream); border: 1px solid rgba(0,0,0,0.05); transition: var(--transition); font-weight: 600; font-size: var(--fs-sm); }
-    .social-link:hover { background: var(--brand-sage-light); border-color: var(--brand-sage); }
+    .social-link { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: var(--radius-md); background: var(--brand-cream); border: 1px solid rgba(0,0,0,0.05); transition: var(--transition); font-weight: 600; font-size: var(--fs-sm); }
+    .social-link:hover { background: var(--brand-sage-light); border-color: var(--brand-sage); transform: translateX(4px); }
+    .social-link svg { width: 24px; height: 24px; flex-shrink: 0; }
+
+    /* Instagram Feed Grid Container */
+    .ig-feed-container {
+      width: 100%; 
+      min-height: 400px;
+      margin-top: 10px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #f4f4f4;
+    }
+
     .canva-btn { display: block; text-align: center; background: var(--brand-wood); color: var(--brand-cream); padding: 12px; border-radius: var(--radius-md); margin-bottom: 8px; font-weight: 600; font-size: var(--fs-sm); transition: var(--transition); }
     .canva-btn:hover { background: var(--brand-gold); color: var(--brand-wood-dark); }
 
@@ -255,19 +226,39 @@
     footer { background: var(--brand-wood-dark); color: var(--brand-cream); padding: var(--space-md) 0; text-align: center; font-size: var(--fs-sm); }
     footer a { color: var(--brand-gold); }
 
-    /* --- FLOATING WHATSAPP --- */
-    .wa-float {
-      position: fixed; bottom: 20px; right: 20px; background: var(--wa-green); color: #fff;
-      width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4); z-index: 1000; transition: var(--transition);
+    /* --- SMART ASSISTANT BOT --- */
+    .assistant-bot { position: fixed; bottom: 20px; right: 20px; z-index: 1000; display: flex; flex-direction: column; align-items: flex-end; }
+    .bot-toggle {
+      background: var(--wa-green); color: #fff; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4); cursor: pointer; transition: var(--transition); border: 2px solid #fff; position: relative;
     }
-    .wa-float:hover { transform: scale(1.1) translateY(-3px); background: var(--wa-hover); }
-    .wa-float svg { width: 26px; height: 26px; fill: currentColor; }
+    .bot-toggle:hover { transform: scale(1.05) translateY(-3px); background: var(--wa-hover); }
+    .bot-toggle svg { width: 32px; height: 32px; fill: currentColor; }
+    .bot-toggle::after { content: ''; position: absolute; top: 0; right: 0; width: 14px; height: 14px; background: var(--brand-gold); border-radius: 50%; border: 2px solid #fff; }
+    .bot-window {
+      display: none; width: 320px; background: #fff; border-radius: var(--radius-lg); box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      margin-bottom: 15px; overflow: hidden; border: 1px solid rgba(0,0,0,0.1); flex-direction: column;
+      transform: translateY(20px); opacity: 0; transition: all 0.3s ease; pointer-events: none;
+    }
+    .bot-window.active { display: flex; transform: translateY(0); opacity: 1; pointer-events: auto; }
+    .bot-header { background: var(--brand-wood-dark); color: #fff; padding: 15px; display: flex; align-items: center; gap: 10px; }
+    .bot-header h4 { font-size: var(--fs-sm); margin: 0; font-family: system-ui, sans-serif; }
+    .bot-header p { font-size: 0.7rem; color: #b8a99a; margin: 0; }
+    .bot-body { padding: 15px; max-height: 300px; overflow-y: auto; background: #f9f9f9; }
+    .bot-message { background: #fff; padding: 10px; border-radius: 10px; border-bottom-left-radius: 2px; font-size: var(--fs-sm); margin-bottom: 10px; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+    .bot-options { display: flex; flex-direction: column; gap: 8px; }
+    .bot-option-btn {
+      background: #fff; border: 1px solid var(--brand-gold); color: var(--brand-wood); padding: 10px; border-radius: 8px;
+      font-size: var(--fs-xs); font-weight: 600; cursor: pointer; text-align: left; transition: 0.2s;
+    }
+    .bot-option-btn:hover { background: var(--brand-gold); color: #fff; }
   </style>
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+  <!-- Elfsight Instagram Feed (Widget Script) -->
+  <script src="https://static.elfsight.com/platform/platform.js" async></script>
 </head>
 <body>
 
@@ -292,8 +283,6 @@
       <div class="hero-content">
         <h1>Elevate Your Space with <span>Custom Furniture</span></h1>
         <p>Nairobi's remote-first furniture & interior design brand. We bring your custom or ready-made pieces to life through trusted partner workshops. Simple, seamless, built around you.</p>
-        
-        <!-- Trigger for the form modal -->
         <button onclick="openDesignModal()" class="wa-btn" style="padding: 12px 24px; font-size: var(--fs-sm);">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
           Start Your Design
@@ -330,7 +319,6 @@
         <h2>Our Collections</h2>
         <p>Browse our curated pieces. Tap any image to enlarge.</p>
       </div>
-
       <div class="filters">
         <button class="filter-btn active" data-filter="all">All Pieces</button>
         <button class="filter-btn" data-filter="dining">Dining Sets</button>
@@ -339,39 +327,54 @@
         <button class="filter-btn" data-filter="lighting">Lighting</button>
         <button class="filter-btn" data-filter="decor">Décor</button>
       </div>
-
-      <div class="product-grid" id="product-grid">
-        <!-- Products injected via JS -->
-      </div>
+      <div class="product-grid" id="product-grid"></div>
     </div>
   </section>
 
-  <!-- CONNECT / CANVA / SOCIALS -->
+  <!-- CONNECT / CANVA / SOCIALS (Now with Instagram Feed) -->
   <section id="connect" class="connect-section">
     <div class="container connect-grid">
+      
+      <!-- Left: Instagram Feed -->
       <div class="connect-card">
-        <h3>See Our Latest Work</h3>
-        <p style="color: var(--text-muted); margin-bottom: 16px; font-size: var(--fs-sm);">Follow us for behind-the-scenes, new arrivals, and design inspiration.</p>
-        <div class="social-links">
-          <a href="https://www.facebook.com/heritageinterios" target="_blank" class="social-link">
-            <span style="font-size: 1.2rem;">📘</span> Facebook Page
-          </a>
-          <a href="https://www.instagram.com/the_heritageinteriors" target="_blank" class="social-link">
-            <span style="font-size: 1.2rem;">📸</span> Instagram
-          </a>
-          <a href="https://www.tiktok.com/@t_gk001" target="_blank" class="social-link">
-            <span style="font-size: 1.2rem;">🎵</span> TikTok
-          </a>
+        <h3>📸 Latest from Instagram</h3>
+        <p style="color: var(--text-muted); margin-bottom: 16px; font-size: var(--fs-sm);">Follow <a href="https://www.instagram.com/the_heritageinteriors" target="_blank" style="color: var(--brand-gold); font-weight:700;">@the_heritageinteriors</a> for daily inspiration.</p>
+        
+        <!-- ELFSIGHT INSTAGRAM FEED WIDGET -->
+        <!-- REPLACE THE "data-elfsight-app-id" WITH YOUR OWN ID FROM ELFSIGHT.COM -->
+        <div class="ig-feed-container">
+            <div class="elfsight-app-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" data-elfsight-app-lazy></div>
         </div>
+        <p style="font-size: 0.7rem; color: #999; text-align: center; margin-top: 10px;">Feed updates automatically when you post on Instagram.</p>
       </div>
 
+      <!-- Right: Links & Canva -->
       <div class="connect-card">
-        <h3>Full Digital Catalogues</h3>
-        <p style="color: var(--text-muted); margin-bottom: 16px; font-size: var(--fs-sm);">Browse our complete Canva catalogues for detailed dimensions, pricing, and high-res images.</p>
+        <h3>Connect With Us</h3>
+        <p style="color: var(--text-muted); margin-bottom: 16px; font-size: var(--fs-sm);">Reach out on your favorite platform.</p>
+        
+        <div class="social-links" style="margin-bottom: 24px;">
+          <a href="https://www.instagram.com/the_heritageinteriors" target="_blank" class="social-link">
+            <svg viewBox="0 0 24 24" fill="url(#ig-gradient)"><defs><linearGradient id="ig-gradient" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#f09433"/><stop offset="25%" stop-color="#e6683c"/><stop offset="50%" stop-color="#dc2743"/><stop offset="75%" stop-color="#cc2366"/><stop offset="100%" stop-color="#bc1888"/></linearGradient></defs><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            Instagram (@the_heritageinteriors)
+          </a>
+          <a href="https://www.facebook.com/heritageinterios" target="_blank" class="social-link">
+            <svg viewBox="0 0 24 24" fill="#1877f2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            Facebook Page
+          </a>
+          <a href="https://www.tiktok.com/@t_gk001" target="_blank" class="social-link">
+            <svg viewBox="0 0 24 24" fill="#000000"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+            TikTok (@t_gk001)
+          </a>
+        </div>
+
+        <h3 style="margin-top: 24px;">Full Digital Catalogues</h3>
+        <p style="color: var(--text-muted); margin-bottom: 16px; font-size: var(--fs-sm);">Browse our complete Canva catalogues for detailed dimensions and pricing.</p>
         <a href="https://canva.link/cr70tvr0smul46e" target="_blank" class="canva-btn">View Dining Sets (Canva)</a>
         <a href="https://canva.link/cr70tvr0smul46e" target="_blank" class="canva-btn">View Beds (Canva)</a>
         <a href="https://canva.link/jjex4b41m829sbr" target="_blank" class="canva-btn">View Lighting (Canva)</a>
       </div>
+
     </div>
   </section>
 
@@ -441,17 +444,39 @@
     </div>
   </div>
 
-  <!-- Floating WhatsApp -->
-  <a href="https://wa.me/254727211191?text=Hello%20Heritage%20Interiors%2C%20I%20saw%20your%20website%20and%20I'm%20interested%20in%20your%20furniture." target="_blank" class="wa-float" aria-label="Chat on WhatsApp">
-    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-  </a>
+  <!-- Smart Assistant Bot -->
+  <div class="assistant-bot">
+    <div class="bot-window" id="botWindow">
+      <div class="bot-header">
+        <img src="https://i.postimg.cc/6pfHTBnb/764881288-122114354949313702-6698520272344866024-n.webp" style="width:30px; height:30px; border-radius:50%; border:1px solid var(--brand-gold);" alt="Bot">
+        <div>
+          <h4>Heritage Assistant</h4>
+          <p>Online • Typically replies instantly</p>
+        </div>
+      </div>
+      <div class="bot-body" id="botBody">
+        <div class="bot-message">
+          👋 Hello! I'm the Heritage Assistant. How can I help you today?
+        </div>
+        <div class="bot-options" id="botOptions">
+          <button class="bot-option-btn" onclick="botReply('pricing')">💰 How much is delivery?</button>
+          <button class="bot-option-btn" onclick="botReply('custom')">🛠️ Can I customize the wood?</button>
+          <button class="bot-option-btn" onclick="botReply('catalog')">📖 Can I see the full catalogue?</button>
+          <button class="bot-option-btn" onclick="botReply('human')">💬 I want to talk to a human</button>
+        </div>
+      </div>
+    </div>
+    <div class="bot-toggle" onclick="toggleBot()">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </div>
+  </div>
 
   <!-- JAVASCRIPT -->
   <script>
     const WHATSAPP_NUMBER = "254727211191";
     let allProducts = [];
 
-    // 1. Load Products from the JSON file
+    // 1. Load Products
     async function loadProducts() {
       try {
         const response = await fetch('products.json');
@@ -469,13 +494,11 @@
       return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
     }
 
-    // 2. Render Cards (2 per row)
+    // 2. Render Cards
     function renderCards(filter = "all") {
       const grid = document.getElementById("product-grid");
       if (allProducts.length === 0) return; 
-
       const filtered = filter === "all" ? allProducts : allProducts.filter((item) => item.category === filter);
-
       grid.innerHTML = filtered.map(item => `
         <article class="product-card">
           <div class="product-img-wrapper" onclick="openLightbox('${item.image}', '${item.name}')">
@@ -494,76 +517,38 @@
       `).join("");
     }
 
-    // 3. Lightbox Logic
+    // 3. Lightbox
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
-
-    function openLightbox(imageSrc, imageAlt) {
-      lightboxImg.src = imageSrc;
-      lightboxImg.alt = imageAlt;
-      lightbox.classList.add('active');
-      document.body.style.overflow = 'hidden'; 
+    function openLightbox(src, alt) {
+      lightboxImg.src = src; lightboxImg.alt = alt;
+      lightbox.classList.add('active'); document.body.style.overflow = 'hidden';
     }
-
     function closeLightbox() {
-      lightbox.classList.remove('active');
-      document.body.style.overflow = ''; 
+      lightbox.classList.remove('active'); document.body.style.overflow = '';
     }
+    lightbox.addEventListener('click', (e) => { if (e.target !== lightboxImg) closeLightbox(); });
 
-    lightbox.addEventListener('click', (e) => {
-      if (e.target !== lightboxImg) closeLightbox();
-    });
-
-    // 4. Design Modal Logic
+    // 4. Design Modal
     const designModal = document.getElementById('designModal');
+    function openDesignModal() { designModal.classList.add('active'); document.body.style.overflow = 'hidden'; }
+    function closeDesignModal() { designModal.classList.remove('active'); document.body.style.overflow = ''; }
+    designModal.addEventListener('click', (e) => { if (e.target === designModal) closeDesignModal(); });
 
-    function openDesignModal() {
-      designModal.classList.add('active');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeDesignModal() {
-      designModal.classList.remove('active');
-      document.body.style.overflow = '';
-    }
-
-    // Close modal if clicking outside the form
-    designModal.addEventListener('click', (e) => {
-      if (e.target === designModal) closeDesignModal();
-    });
-
-    // 5. Handle Design Form Submission
     document.getElementById('designForm').addEventListener('submit', function(e) {
       e.preventDefault();
-
-      // Get values
       const name = document.getElementById('d-name').value;
       const phone = document.getElementById('d-phone').value;
       const category = document.getElementById('d-category').value;
       const budget = document.getElementById('d-budget').value;
       const message = document.getElementById('d-message').value;
-
-      // Build WhatsApp message
-      let waMessage = `*New Design Request*%0A%0A`;
-      waMessage += `*Name:* ${name}%0A`;
-      waMessage += `*Phone:* ${phone}%0A`;
-      waMessage += `*Interested In:* ${category}%0A`;
-      waMessage += `*Budget:* ${budget}%0A`;
-      
-      if (message.trim() !== "") {
-        waMessage += `*Details:* ${message}%0A`;
-      }
-
-      // Open WhatsApp
-      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${waMessage}`;
-      window.open(waUrl, '_blank');
-      
-      // Close modal and reset form
-      closeDesignModal();
-      this.reset();
+      let waMessage = `*New Design Request*%0A%0A*Name:* ${name}%0A*Phone:* ${phone}%0A*Interested In:* ${category}%0A*Budget:* ${budget}%0A`;
+      if (message.trim() !== "") { waMessage += `*Details:* ${message}%0A`; }
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${waMessage}`, '_blank');
+      closeDesignModal(); this.reset();
     });
 
-    // 6. Filter Buttons
+    // 5. Filters
     document.querySelectorAll(".filter-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
@@ -571,6 +556,57 @@
         renderCards(btn.dataset.filter);
       });
     });
+
+    // 6. Smart Assistant Bot Logic
+    const botWindow = document.getElementById('botWindow');
+    const botBody = document.getElementById('botBody');
+    
+    function toggleBot() {
+      botWindow.classList.toggle('active');
+    }
+
+    function botReply(type) {
+      const optionsDiv = document.getElementById('botOptions');
+      optionsDiv.style.display = 'none'; // Hide options after click
+
+      let reply = "";
+      let showHumanBtn = false;
+
+      if (type === 'pricing') {
+        reply = "Delivery fees depend on your location within Nairobi. For exact pricing, it's best to chat with our team on WhatsApp.";
+        showHumanBtn = true;
+      } else if (type === 'custom') {
+        reply = "Yes! We can customize wood stains (Mahogany, Oak, Walnut) and fabrics. Mention your preference when you chat with us.";
+        showHumanBtn = true;
+      } else if (type === 'catalog') {
+        reply = "You can view our full Canva catalogues on the page. Or click below to ask us directly for a specific item.";
+        showHumanBtn = true;
+      } else if (type === 'human') {
+        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=Hello%20Heritage%20Interiors%2C%20I%20have%20a%20question%20about%20your%20furniture.`, '_blank');
+        return;
+      }
+
+      // Add bot message
+      const msgDiv = document.createElement('div');
+      msgDiv.className = 'bot-message';
+      msgDiv.innerText = reply;
+      botBody.appendChild(msgDiv);
+
+      // Add "Chat on WhatsApp" button
+      if (showHumanBtn) {
+        const waBtn = document.createElement('a');
+        waBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=Hello%20Heritage%20Interiors%2C%20I%20was%20chatting%20with%20your%20assistant%20and%20have%20a%20question.`;
+        waBtn.target = '_blank';
+        waBtn.className = 'wa-btn';
+        waBtn.style.marginTop = '10px';
+        waBtn.style.width = '100%';
+        waBtn.innerText = '💬 Chat with a Human';
+        botBody.appendChild(waBtn);
+      }
+      
+      // Scroll to bottom
+      botBody.scrollTop = botBody.scrollHeight;
+    }
 
     // Initialize
     loadProducts();
