@@ -1,0 +1,16 @@
+[
+  {
+    "id": "nairobi",
+    "name": "Nairobi",
+    "description": "Same-day delivery & consultations available.",
+    "contactName": "Nairobi Team",
+    "whatsapp": "254727211191"
+  },
+  {
+    "id": "mombasa",
+    "name": "Mombasa",
+    "description": "Nationwide delivery with trusted coastal partners.",
+    "contactName": "Coastal Manager",
+    "whatsapp": "254712345678"
+  }
+]
