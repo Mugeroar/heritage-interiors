@@ -7,7 +7,9 @@
     "description": "Timeless solid wood dining table accompanied by 6 fully upholstered chairs. Perfect for family meals and hosting guests.",
     "price": "From KSh 75,000",
     "image": "https://i.postimg.cc/K8kVY6Q6/Gemini-Generated-Image-6klrmf6klrmf6klr.webp",
-    "locations": ["nairobi"]
+    "locations": [
+      "nairobi"
+    ]
   },
   {
     "id": "p1797078297355",
@@ -17,6 +19,20 @@
     "description": "Made of real Mahoganny",
     "price": "From Ksh 52000",
     "image": "https://github.com/user-attachments/assets/e22dc3e7-6732-4a4a-9cc4-02ddd7539a3d",
-    "locations": ["mombasa"]
+    "locations": [
+      "mombasa"
+    ]
+  },
+  {
+    "id": "p1797081446367",
+    "category": "dining",
+    "badge": "Mombasa Exclusive",
+    "name": "Heritage X Dining Set - 4 Seater",
+    "description": "Made of pure mahoganny\n",
+    "price": "55000",
+    "image": "https://github.com/user-attachments/assets/0e15207d-7936-4120-9598-ae330cedf45e",
+    "locations": [
+      "mombasa"
+    ]
   }
 ]
