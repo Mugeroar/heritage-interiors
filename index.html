@@ -133,7 +133,7 @@
     @media (min-width: 768px) {
       .menu-toggle { display: none; }
       .nav-links {
-        position: static; flex-direction: row; display: flex; padding: 0; box-shadow: none; background: transparent; border: none; width: auto;
+        position: static; flex-direction: row; display: flex; padding: 0; box-shadow: none; background: transparent; border: none; width: auto; align-items: center;
       }
     }
 
@@ -202,8 +202,6 @@
     @media (min-width: 768px) { .product-info { padding: 20px; } }
     .product-category { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.05em; color: var(--brand-gold); font-weight: 700; margin-bottom: 4px; font-family: system-ui, sans-serif; }
     .product-title { font-size: var(--fs-base); margin-bottom: 4px; line-height: 1.3; }
-    .product-desc { font-size: var(--fs-xs); color: var(--text-muted); margin-bottom: 10px; flex-grow: 1; line-height: 1.4; display: none; }
-    @media (min-width: 500px) { .product-desc { display: block; } }
     .product-footer { display: flex; flex-direction: column; gap: 8px; margin-top: auto; padding-top: 10px; border-top: 1px solid rgba(0,0,0,0.05); }
     .price { font-weight: 700; font-size: var(--fs-sm); color: var(--brand-wood); }
     
@@ -212,7 +210,7 @@
       display: inline-flex; align-items: center; justify-content: center; gap: 4px;
       background: var(--wa-green); color: #fff; padding: 8px 12px; border-radius: var(--radius-md);
       font-size: var(--fs-xs); font-weight: 700; transition: var(--transition); font-family: system-ui, sans-serif;
-      cursor: pointer; border: none; flex: 1;
+      cursor: pointer; border: none; flex: 1; text-align: center;
     }
     .wa-btn:hover { background: var(--wa-hover); transform: translateY(-2px); }
     .add-cart-btn {
@@ -231,7 +229,7 @@
     .lightbox-close { position: absolute; top: 20px; right: 30px; color: #fff; font-size: 2.5rem; font-weight: 300; cursor: pointer; line-height: 1; transition: color 0.2s; }
     .lightbox-close:hover { color: var(--brand-gold); }
 
-    /* --- CART DRAWER --- */
+    /* --- CART DRAWER (Fully Responsive) --- */
     .cart-overlay {
       display: none; position: fixed; z-index: 15000; top: 0; left: 0; width: 100%; height: 100%;
       background: rgba(0,0,0,0.5); backdrop-filter: blur(3px); opacity: 0; transition: opacity 0.3s;
@@ -239,10 +237,11 @@
     .cart-overlay.active { display: block; opacity: 1; }
     
     .cart-drawer {
-      position: fixed; top: 0; right: -400px; width: 100%; max-width: 400px; height: 100%;
+      position: fixed; top: 0; right: -100%; width: 100%; height: 100%;
       background: #fff; z-index: 16000; box-shadow: -5px 0 30px rgba(0,0,0,0.1);
       transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1); display: flex; flex-direction: column;
     }
+    @media (min-width: 500px) { .cart-drawer { width: 400px; right: -400px; } }
     .cart-drawer.active { right: 0; }
     
     .cart-header { display: flex; justify-content: space-between; align-items: center; padding: 20px; border-bottom: 1px solid #eee; }
@@ -298,9 +297,88 @@
     .social-link:hover { background: var(--brand-sage-light); border-color: var(--brand-sage); transform: translateX(4px); }
     .showcase-image { width: 100%; height: 250px; object-fit: cover; border-radius: var(--radius-md); margin-top: auto; border: 1px solid rgba(0,0,0,0.05); }
     .canva-btn { display: block; text-align: center; background: var(--brand-wood); color: var(--brand-cream); padding: 12px; border-radius: var(--radius-md); margin-bottom: 8px; font-weight: 600; font-size: var(--fs-sm); transition: var(--transition); }
-    
-    footer { background: var(--brand-wood-dark); color: var(--brand-cream); padding: var(--space-md) 0; text-align: center; font-size: var(--fs-sm); margin-top: 40px;}
-    footer a { color: var(--brand-gold); }
+    .canva-btn:hover { background: var(--brand-gold); color: var(--brand-wood-dark); }
+
+    /* --- PREMIUM FOOTER --- */
+    .site-footer {
+      background: var(--brand-wood-dark);
+      color: var(--brand-cream);
+      padding: var(--space-xl) 0 var(--space-md);
+      border-top: 4px solid var(--brand-gold);
+      margin-top: var(--space-xl);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    @media (min-width: 768px) {
+      .footer-grid { grid-template-columns: 2fr 1fr 1fr; }
+    }
+    .footer-brand h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: var(--fs-xl);
+      color: var(--brand-gold);
+      margin-bottom: 12px;
+    }
+    .footer-brand p {
+      color: #b8a99a;
+      font-size: var(--fs-sm);
+      line-height: 1.6;
+      margin-bottom: 20px;
+      max-width: 300px;
+    }
+    .footer-col h4 {
+      font-family: system-ui, sans-serif;
+      font-size: var(--fs-base);
+      color: #fff;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .footer-links a {
+      color: #b8a99a;
+      font-size: var(--fs-sm);
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .footer-links a:hover {
+      color: var(--brand-gold);
+      transform: translateX(4px);
+    }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      text-align: center;
+      font-size: var(--fs-xs);
+      color: #8a7d72;
+    }
+    @media (min-width: 768px) {
+      .footer-bottom { flex-direction: row; text-align: left; }
+    }
+    .footer-bottom a { color: var(--brand-gold); font-weight: 600; }
+    .footer-socials { display: flex; gap: 12px; }
+    .footer-socials a {
+      display: flex; align-items: center; justify-content: center; width: 36px; height: 36px;
+      border-radius: 50%; background: rgba(255,255,255,0.05); transition: var(--transition);
+    }
+    .footer-socials a:hover { background: var(--brand-gold); }
+    .footer-socials svg { width: 18px; height: 18px; fill: var(--brand-cream); transition: var(--transition); }
+    .footer-socials a:hover svg { fill: var(--brand-wood-dark); }
 
     .assistant-bot { position: fixed; bottom: 20px; right: 20px; z-index: 1000; display: flex; flex-direction: column; align-items: flex-end; }
     .bot-toggle { background: var(--wa-green); color: #fff; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4); cursor: pointer; transition: var(--transition); border: 2px solid #fff; }
@@ -434,11 +512,50 @@
     </div>
   </section>
 
-  <!-- FOOTER -->
-  <footer>
+  <!-- PREMIUM FOOTER -->
+  <footer class="site-footer">
     <div class="container">
-      <p>&copy; 2025 The Heritage Interiors — Kenya.</p>
-      <p style="margin-top: 4px;">Call/WhatsApp: <a href="#" id="footerWhatsAppLink">0727 211 191</a></p>
+      <div class="footer-grid">
+        <!-- Brand Column -->
+        <div class="footer-brand">
+          <h3>The Heritage Interiors</h3>
+          <p>Kenya's remote-first furniture & interior design brand. We bring your custom pieces to life through trusted partner workshops.</p>
+          <div class="footer-socials">
+            <a href="https://www.instagram.com/the_heritageinteriors" target="_blank" aria-label="Instagram">
+              <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="https://www.facebook.com/heritageinterios" target="_blank" aria-label="Facebook">
+              <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Links Column -->
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#catalogue">Browse Catalogue</a></li>
+            <li><a href="#connect">View Canva Catalogues</a></li>
+            <li><a href="#" onclick="openDesignModal()">Start Custom Design</a></li>
+            <li><a href="admin.html">Admin Portal</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Column -->
+        <div class="footer-col">
+          <h4>Contact Us</h4>
+          <ul class="footer-links">
+            <li><a href="#" id="footerWhatsAppLink" target="_blank">WhatsApp Us</a></li>
+            <li><a href="#">Nairobi Branch</a></li>
+            <li><a href="#">Mombasa Branch</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="currentYear"></span> The Heritage Interiors. All rights reserved.</p>
+        <p>Built with ❤️ for beautiful spaces.</p>
+      </div>
     </div>
   </footer>
 
@@ -516,7 +633,16 @@
   </div>
 
   <!-- JAVASCRIPT -->
-    <script>
+  <script>
+    // Dynamic Year in Footer
+    document.getElementById('currentYear').innerText = new Date().getFullYear();
+
+    // Fallback data
+    const FALLBACK_PRODUCTS = [
+      { "id": "p1", "category": "dining", "badge": "Top Seller", "name": "Classic Hardwood 6-Seater", "description": "Timeless solid wood dining table accompanied by 6 fully upholstered chairs.", "price": "75000", "image": "https://i.postimg.cc/K8kVY6Q6/Gemini-Generated-Image-6klrmf6klrmf6klr.webp", "locations": ["nairobi"] },
+      { "id": "p1797078297355", "category": "dining", "badge": "New", "name": "Heritage Flat Dining Set", "description": "Made of real Mahoganny", "price": "52000", "image": "https://i.postimg.cc/K8kVY6Q6/Gemini-Generated-Image-6klrmf6klrmf6klr.webp", "locations": ["mombasa"] }
+    ];
+
     let allProducts = [];
     let allLocations = [];
     let currentLocation = null;
@@ -526,78 +652,51 @@
     const menuToggle = document.getElementById('menuToggle');
     const navLinks = document.getElementById('navLinks');
     
-    if (menuToggle) {
-      menuToggle.addEventListener('click', () => {
-        menuToggle.classList.toggle('active');
-        navLinks.classList.toggle('active');
-      });
-    }
+    menuToggle.addEventListener('click', () => {
+      menuToggle.classList.toggle('active');
+      navLinks.classList.toggle('active');
+    });
 
     function closeMenu() {
-      if (menuToggle) menuToggle.classList.remove('active');
-      if (navLinks) navLinks.classList.remove('active');
+      menuToggle.classList.remove('active');
+      navLinks.classList.remove('active');
     }
 
-    // Initialize Data (NO SILENT FALLBACK)
+    // Initialize Data
     async function init() {
       try {
-        // Force fresh fetch by appending timestamp
-        const timestamp = new Date().getTime();
-        
-        console.log("Fetching locations.json...");
-        const locRes = await fetch('locations.json?v=' + timestamp);
-        if (!locRes.ok) throw new Error(`HTTP error! status: ${locRes.status}`);
+        const locRes = await fetch('locations.json');
+        if (!locRes.ok) throw new Error("Locations fetch failed");
         allLocations = await locRes.json();
-        console.log("Locations loaded:", allLocations);
-
-        console.log("Fetching products.json...");
-        const prodRes = await fetch('products.json?v=' + timestamp);
-        if (!prodRes.ok) throw new Error(`HTTP error! status: ${prodRes.status}`);
-        allProducts = await prodRes.json();
-        console.log("Products loaded:", allProducts);
-
-        // Load cart
-        const savedCart = localStorage.getItem('heritage_cart');
-        if (savedCart) {
-          try { cart = JSON.parse(savedCart); } catch(e) { cart = []; }
-        }
-        updateCartUI();
-
-        // Location Logic
-        const savedLoc = localStorage.getItem('heritage_location');
-        const locationExists = allLocations.find(l => l.id === savedLoc);
-
-        if (savedLoc && locationExists) {
-          setLocation(savedLoc);
-        } else {
-          showLocationModal();
-        }
-
-      } catch (error) {
-        console.error("CRITICAL ERROR loading data:", error);
         
-        // Show a visible error to the user instead of silently failing
-        document.getElementById('locationModal').style.display = 'flex';
-        document.getElementById('locationOptions').innerHTML = `
-          <div style="color: #e74c3c; padding: 20px; border: 1px solid #e74c3c; border-radius: 8px; background: #fff5f5; text-align: left;">
-            <strong style="display:block; margin-bottom:10px;">⚠️ Could not load locations</strong>
-            <p style="font-size: 0.85rem; margin-bottom: 10px;">This usually happens if you opened the file directly (<code>file://</code>) instead of using a local server, or if <code>locations.json</code> is missing or has invalid JSON format.</p>
-            <p style="font-size: 0.85rem; margin-bottom: 10px;"><strong>Error details:</strong> ${error.message}</p>
-            <p style="font-size: 0.85rem;">If you are testing locally, please use <strong>VS Code Live Server</strong> or a similar local web server.</p>
-          </div>
-        `;
+        const prodRes = await fetch('products.json');
+        if (!prodRes.ok) throw new Error("Products fetch failed");
+        allProducts = await prodRes.json();
+      } catch (error) {
+        console.warn("Fetch failed. Using fallback data.", error);
+        allLocations = [
+          { "id": "nairobi", "name": "Nairobi", "description": "Same-day delivery.", "contactName": "Nairobi Team", "whatsapp": "254727211191" },
+          { "id": "mombasa", "name": "Mombasa", "description": "Coastal delivery.", "contactName": "Coastal Manager", "whatsapp": "254712345678" }
+        ];
+        allProducts = FALLBACK_PRODUCTS;
+      }
+
+      // Load cart from memory
+      const savedCart = localStorage.getItem('heritage_cart');
+      if (savedCart) cart = JSON.parse(savedCart);
+      updateCartUI();
+
+      const savedLoc = localStorage.getItem('heritage_location');
+      if (savedLoc && allLocations.find(l => l.id === savedLoc)) {
+        setLocation(savedLoc);
+      } else {
+        showLocationModal();
       }
     }
 
-    // Location Modal Logic
+    // Location Logic
     function showLocationModal() {
       const optionsDiv = document.getElementById('locationOptions');
-      
-      if (!allLocations || allLocations.length === 0) {
-        optionsDiv.innerHTML = '<p style="color:red;">No locations available. Please check your locations.json file.</p>';
-        return;
-      }
-
       optionsDiv.innerHTML = allLocations.map(loc => `
         <button class="loc-btn" onclick="setLocation('${loc.id}')">
           <div><strong>${loc.name}</strong></div>
@@ -609,16 +708,11 @@
 
     function setLocation(locId) {
       currentLocation = allLocations.find(l => l.id === locId);
-      if (!currentLocation) {
-        console.error("Location ID not found:", locId);
-        return;
-      }
-      
       localStorage.setItem('heritage_location', locId);
       document.getElementById('locationModal').style.display = 'none';
       document.getElementById('currentLocationName').innerText = currentLocation.name;
       document.getElementById('botStatus').innerText = `Online • ${currentLocation.contactName}`;
-      document.getElementById('footerWhatsAppLink').innerText = currentLocation.whatsapp;
+      document.getElementById('footerWhatsAppLink').href = `https://wa.me/${currentLocation.whatsapp}`;
       
       // Clear cart if location changes
       if (cart.length > 0) {
@@ -628,13 +722,10 @@
       }
       
       renderCards();
-      closeMenu();
     }
 
     function changeLocation() {
       localStorage.removeItem('heritage_location');
-      currentLocation = null;
-      renderCards(); // clear grid
       showLocationModal();
       closeMenu();
     }
@@ -686,7 +777,7 @@
       
       localStorage.setItem('heritage_cart', JSON.stringify(cart));
       updateCartUI();
-      openCart();
+      openCart(); // Open cart drawer automatically
     }
 
     function updateCartUI() {
@@ -759,12 +850,13 @@
       document.getElementById('cartOverlay').classList.remove('active');
     }
 
-    // WhatsApp Checkout
+    // WhatsApp Checkout (Highly Responsive & Formatted)
     function checkoutWhatsApp() {
       if (cart.length === 0 || !currentLocation) return;
 
       let message = `*New Order - The Heritage Interiors*%0A`;
       message += `*Location:* ${currentLocation.name}%0A%0A`;
+      message += `*Order Details:*%0A`;
       
       let total = 0;
       cart.forEach(item => {
@@ -778,14 +870,19 @@
 
       const waUrl = `https://wa.me/${currentLocation.whatsapp}?text=${message}`;
       window.open(waUrl, '_blank');
+      
+      // Optional: Clear cart after checkout
+      // cart = [];
+      // localStorage.removeItem('heritage_cart');
+      // updateCartUI();
     }
 
-    // Other UI Logic
+    // Other UI Logic (Lightbox, Modals, Bot)
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
     function openLightbox(src, alt) { lightboxImg.src = src; lightboxImg.alt = alt; lightbox.classList.add('active'); }
     function closeLightbox() { lightbox.classList.remove('active'); }
-    if (lightbox) lightbox.addEventListener('click', (e) => { if (e.target !== lightboxImg) closeLightbox(); });
+    lightbox.addEventListener('click', (e) => { if (e.target !== lightboxImg) closeLightbox(); });
 
     const designModal = document.getElementById('designModal');
     function openDesignModal() { 
@@ -794,22 +891,19 @@
       designModal.classList.add('active'); 
     }
     function closeDesignModal() { designModal.classList.remove('active'); }
-    if (designModal) designModal.addEventListener('click', (e) => { if (e.target === designModal) closeDesignModal(); });
+    designModal.addEventListener('click', (e) => { if (e.target === designModal) closeDesignModal(); });
 
-    const designForm = document.getElementById('designForm');
-    if (designForm) {
-      designForm.addEventListener('submit', function(e) {
-        e.preventDefault();
-        if (!currentLocation) return;
-        const name = document.getElementById('d-name').value;
-        const phone = document.getElementById('d-phone').value;
-        const category = document.getElementById('d-category').value;
-        const message = document.getElementById('d-message').value;
-        let waMessage = `*New Design Request (${currentLocation.name})*%0A%0A*Name:* ${name}%0A*Phone:* ${phone}%0A*Interested In:* ${category}%0A*Details:* ${message}`;
-        window.open(`https://wa.me/${currentLocation.whatsapp}?text=${waMessage}`, '_blank');
-        closeDesignModal(); this.reset();
-      });
-    }
+    document.getElementById('designForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      if (!currentLocation) return;
+      const name = document.getElementById('d-name').value;
+      const phone = document.getElementById('d-phone').value;
+      const category = document.getElementById('d-category').value;
+      const message = document.getElementById('d-message').value;
+      let waMessage = `*New Design Request (${currentLocation.name})*%0A%0A*Name:* ${name}%0A*Phone:* ${phone}%0A*Interested In:* ${category}%0A*Details:* ${message}`;
+      window.open(`https://wa.me/${currentLocation.whatsapp}?text=${waMessage}`, '_blank');
+      closeDesignModal(); this.reset();
+    });
 
     document.querySelectorAll(".filter-btn").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -821,7 +915,7 @@
 
     const botWindow = document.getElementById('botWindow');
     const botBody = document.getElementById('botBody');
-    function toggleBot() { if(botWindow) botWindow.classList.toggle('active'); }
+    function toggleBot() { botWindow.classList.toggle('active'); }
 
     function botReply(type) {
       if (!currentLocation) { showLocationModal(); return; }
@@ -858,7 +952,6 @@
       botBody.scrollTop = botBody.scrollHeight;
     }
 
-    // Start everything
     init();
   </script>
 </body>
