@@ -11,6 +11,13 @@
     "name": "Mombasa",
     "description": "Nationwide delivery with trusted coastal partners.",
     "contactName": "Coastal Manager",
-    "whatsapp": "254712345678"
+    "whatsapp": "254727211191"
   }
+  {
+    "id": "ngong",
+    "name": "Ngong",
+    "description": "Same-day delivery & consultations available.",
+    "contactName": "Ngong Team",
+    "whatsapp": "254727211191"
+  },
 ]
