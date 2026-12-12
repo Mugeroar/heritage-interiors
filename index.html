@@ -97,25 +97,60 @@
     .loc-btn span { font-size: var(--fs-xs); font-weight: 400; color: var(--text-muted); }
     .loc-btn:hover span { color: #ddd; }
 
-    /* --- HEADER --- */
+    /* --- HEADER & DYNAMIC NAV --- */
     header {
       position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
-      background: rgba(249, 248, 246, 0.9);
+      background: rgba(249, 248, 246, 0.95);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(44, 33, 24, 0.05);
     }
-    .nav { display: flex; align-items: center; justify-content: space-between; min-height: 70px; }
-    .brand-wrapper { display: flex; align-items: center; gap: 10px; }
+    .nav { display: flex; align-items: center; justify-content: space-between; min-height: 70px; position: relative; }
+    .brand-wrapper { display: flex; align-items: center; gap: 10px; text-decoration: none; }
     .brand-logo { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--brand-gold); }
     .brand-text { font-size: var(--fs-lg); letter-spacing: 0.05em; text-transform: uppercase; color: var(--brand-wood); }
     
-    .current-location { display: none; align-items: center; gap: 5px; font-size: var(--fs-xs); font-weight: 700; color: var(--brand-gold); background: rgba(201, 160, 90, 0.1); padding: 4px 10px; border-radius: 50px; cursor: pointer; border: 1px solid var(--brand-gold); }
-    @media (min-width: 768px) { .current-location { display: flex; } }
-    .current-location:hover { background: var(--brand-gold); color: #fff; }
+    /* Hamburger Menu */
+    .menu-toggle {
+      display: flex; flex-direction: column; justify-content: space-around; width: 30px; height: 24px;
+      background: transparent; border: none; cursor: pointer; z-index: 101; padding: 0;
+    }
+    .menu-toggle span {
+      width: 100%; height: 2px; background-color: var(--brand-wood); border-radius: 2px;
+      transition: all 0.3s linear; position: relative; transform-origin: 1px;
+    }
+    .menu-toggle.active span:nth-child(1) { transform: rotate(45deg); }
+    .menu-toggle.active span:nth-child(2) { opacity: 0; transform: translateX(10px); }
+    .menu-toggle.active span:nth-child(3) { transform: rotate(-45deg); }
 
-    .nav-links { display: none; align-items: center; gap: var(--space-md); font-size: var(--fs-sm); font-weight: 500; }
-    @media (min-width: 768px) { .nav-links { display: flex; } }
+    /* Nav Links Container */
+    .nav-links {
+      position: absolute; top: 70px; left: 0; width: 100%; background: #fff;
+      flex-direction: column; padding: 20px; gap: 15px; box-shadow: var(--shadow-md);
+      border-bottom: 1px solid rgba(0,0,0,0.05); display: none;
+    }
+    .nav-links.active { display: flex; }
+    
+    @media (min-width: 768px) {
+      .menu-toggle { display: none; }
+      .nav-links {
+        position: static; flex-direction: row; display: flex; padding: 0; box-shadow: none; background: transparent; border: none; width: auto;
+      }
+    }
+
+    .current-location { display: flex; align-items: center; gap: 5px; font-size: var(--fs-xs); font-weight: 700; color: var(--brand-gold); background: rgba(201, 160, 90, 0.1); padding: 6px 12px; border-radius: 50px; cursor: pointer; border: 1px solid var(--brand-gold); width: fit-content;}
+    .current-location:hover { background: var(--brand-gold); color: #fff; }
+    .nav-links a { font-size: var(--fs-sm); font-weight: 500; padding: 5px 0; }
     .nav-links a:hover { color: var(--brand-gold); }
+
+    /* --- CART ICON --- */
+    .cart-icon-wrapper { position: relative; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 5px; }
+    .cart-icon-wrapper svg { width: 24px; height: 24px; fill: var(--brand-wood); transition: var(--transition); }
+    .cart-icon-wrapper:hover svg { fill: var(--brand-gold); }
+    .cart-badge {
+      position: absolute; top: -2px; right: -6px; background: var(--wa-green); color: #fff;
+      font-size: 0.65rem; font-weight: 700; width: 18px; height: 18px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; border: 2px solid var(--brand-cream);
+    }
 
     /* --- HERO SECTION --- */
     .hero {
@@ -169,16 +204,24 @@
     .product-title { font-size: var(--fs-base); margin-bottom: 4px; line-height: 1.3; }
     .product-desc { font-size: var(--fs-xs); color: var(--text-muted); margin-bottom: 10px; flex-grow: 1; line-height: 1.4; display: none; }
     @media (min-width: 500px) { .product-desc { display: block; } }
-    .product-footer { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 10px; border-top: 1px solid rgba(0,0,0,0.05); flex-wrap: wrap; gap: 8px; }
+    .product-footer { display: flex; flex-direction: column; gap: 8px; margin-top: auto; padding-top: 10px; border-top: 1px solid rgba(0,0,0,0.05); }
     .price { font-weight: 700; font-size: var(--fs-sm); color: var(--brand-wood); }
+    
+    .action-btns { display: flex; gap: 8px; width: 100%; }
     .wa-btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 4px;
       background: var(--wa-green); color: #fff; padding: 8px 12px; border-radius: var(--radius-md);
       font-size: var(--fs-xs); font-weight: 700; transition: var(--transition); font-family: system-ui, sans-serif;
-      width: 100%; cursor: pointer; border: none;
+      cursor: pointer; border: none; flex: 1;
     }
-    @media (min-width: 500px) { .wa-btn { width: auto; } }
     .wa-btn:hover { background: var(--wa-hover); transform: translateY(-2px); }
+    .add-cart-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--brand-wood); color: #fff; padding: 8px 12px; border-radius: var(--radius-md);
+      font-size: var(--fs-xs); font-weight: 700; cursor: pointer; border: none; transition: var(--transition);
+      flex: 1;
+    }
+    .add-cart-btn:hover { background: var(--brand-gold); color: var(--brand-wood-dark); }
 
     /* --- LIGHTBOX --- */
     .lightbox { display: none; position: fixed; z-index: 9999; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(5px); align-items: center; justify-content: center; padding: 20px; opacity: 0; transition: opacity 0.3s ease; }
@@ -188,7 +231,48 @@
     .lightbox-close { position: absolute; top: 20px; right: 30px; color: #fff; font-size: 2.5rem; font-weight: 300; cursor: pointer; line-height: 1; transition: color 0.2s; }
     .lightbox-close:hover { color: var(--brand-gold); }
 
-    /* --- DESIGN REQUEST MODAL --- */
+    /* --- CART DRAWER --- */
+    .cart-overlay {
+      display: none; position: fixed; z-index: 15000; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5); backdrop-filter: blur(3px); opacity: 0; transition: opacity 0.3s;
+    }
+    .cart-overlay.active { display: block; opacity: 1; }
+    
+    .cart-drawer {
+      position: fixed; top: 0; right: -400px; width: 100%; max-width: 400px; height: 100%;
+      background: #fff; z-index: 16000; box-shadow: -5px 0 30px rgba(0,0,0,0.1);
+      transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1); display: flex; flex-direction: column;
+    }
+    .cart-drawer.active { right: 0; }
+    
+    .cart-header { display: flex; justify-content: space-between; align-items: center; padding: 20px; border-bottom: 1px solid #eee; }
+    .cart-header h2 { font-size: var(--fs-xl); font-family: 'Playfair Display', serif; color: var(--brand-wood); }
+    .cart-close { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text-muted); }
+    .cart-close:hover { color: var(--danger); }
+    
+    .cart-items { flex-grow: 1; overflow-y: auto; padding: 20px; }
+    .cart-item { display: flex; gap: 15px; margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 15px; }
+    .cart-item img { width: 70px; height: 70px; object-fit: cover; border-radius: var(--radius-md); }
+    .cart-item-info { flex-grow: 1; }
+    .cart-item-title { font-weight: 600; font-size: var(--fs-sm); margin-bottom: 4px; color: var(--brand-wood); }
+    .cart-item-price { font-size: var(--fs-xs); color: var(--brand-gold); font-weight: 700; }
+    .cart-item-controls { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+    .qty-btn { background: var(--brand-cream); border: 1px solid #ccc; width: 24px; height: 24px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+    .qty-btn:hover { background: var(--brand-wood); color: #fff; }
+    .item-qty { font-size: var(--fs-sm); font-weight: 600; }
+    .remove-item { background: none; border: none; color: var(--danger); font-size: var(--fs-xs); cursor: pointer; text-decoration: underline; margin-left: auto; }
+    
+    .cart-footer { padding: 20px; border-top: 1px solid #eee; background: #fafafa; }
+    .cart-total { display: flex; justify-content: space-between; font-weight: 700; font-size: var(--fs-lg); margin-bottom: 15px; color: var(--brand-wood-dark); }
+    .checkout-btn {
+      width: 100%; background: var(--wa-green); color: #fff; padding: 15px; border: none; border-radius: var(--radius-md);
+      font-size: var(--fs-base); font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+      transition: var(--transition);
+    }
+    .checkout-btn:hover { background: var(--wa-hover); transform: translateY(-2px); }
+    .empty-cart-msg { text-align: center; color: var(--text-muted); margin-top: 40px; font-style: italic; }
+
+    /* --- MODALS & BOT --- */
     .modal-overlay { display: none; position: fixed; z-index: 10000; top: 0; left: 0; width: 100%; height: 100%; background: rgba(44, 33, 24, 0.7); backdrop-filter: blur(4px); align-items: center; justify-content: center; padding: 20px; opacity: 0; transition: opacity 0.3s ease; }
     .modal-overlay.active { display: flex; opacity: 1; }
     .modal-content { background: #fff; width: 100%; max-width: 500px; border-radius: var(--radius-lg); box-shadow: var(--shadow-md); overflow: hidden; position: relative; transform: translateY(20px); transition: transform 0.3s ease; max-height: 90vh; overflow-y: auto; }
@@ -197,49 +281,32 @@
     .modal-header h2 { color: var(--brand-gold); font-size: var(--fs-xl); margin-bottom: 4px; font-family: 'Playfair Display', serif; }
     .modal-header p { color: #b8a99a; font-size: var(--fs-xs); }
     .modal-close { position: absolute; top: 15px; right: 15px; color: #fff; font-size: 1.5rem; cursor: pointer; background: none; border: none; }
-    .modal-close:hover { color: var(--brand-gold); }
     .modal-body { padding: 20px; }
     .form-group { margin-bottom: 15px; }
     .form-group label { display: block; font-size: var(--fs-xs); font-weight: 600; color: var(--brand-wood); margin-bottom: 4px; }
     .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: var(--radius-md); font-family: inherit; font-size: var(--fs-sm); background: var(--brand-cream); outline: none; }
-    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--brand-gold); background: #fff; }
     .form-group textarea { resize: vertical; min-height: 80px; }
-    
-    /* --- CONNECT SECTION --- */
+
     .connect-section { padding: var(--space-lg) 0; background: var(--brand-sage-light); }
     .connect-grid { display: grid; grid-template-columns: 1fr; gap: var(--space-md); }
     @media (min-width: 768px) { .connect-grid { grid-template-columns: 1fr 1fr; } }
     .connect-card { background: #fff; padding: var(--space-md); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); overflow: hidden; display: flex; flex-direction: column;}
     .connect-card h3 { font-size: var(--fs-xl); margin-bottom: 8px; font-family: system-ui, sans-serif; }
     .connect-card p { color: var(--text-muted); margin-bottom: 16px; font-size: var(--fs-sm); }
-    
     .social-links { display: flex; flex-direction: column; gap: 10px; }
     .social-link { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: var(--radius-md); background: var(--brand-cream); border: 1px solid rgba(0,0,0,0.05); transition: var(--transition); font-weight: 600; font-size: var(--fs-sm); }
     .social-link:hover { background: var(--brand-sage-light); border-color: var(--brand-sage); transform: translateX(4px); }
-    .social-link svg { width: 24px; height: 24px; flex-shrink: 0; }
-
     .showcase-image { width: 100%; height: 250px; object-fit: cover; border-radius: var(--radius-md); margin-top: auto; border: 1px solid rgba(0,0,0,0.05); }
     .canva-btn { display: block; text-align: center; background: var(--brand-wood); color: var(--brand-cream); padding: 12px; border-radius: var(--radius-md); margin-bottom: 8px; font-weight: 600; font-size: var(--fs-sm); transition: var(--transition); }
-    .canva-btn:hover { background: var(--brand-gold); color: var(--brand-wood-dark); }
-
-    /* --- FOOTER --- */
-    footer { background: var(--brand-wood-dark); color: var(--brand-cream); padding: var(--space-md) 0; text-align: center; font-size: var(--fs-sm); }
+    
+    footer { background: var(--brand-wood-dark); color: var(--brand-cream); padding: var(--space-md) 0; text-align: center; font-size: var(--fs-sm); margin-top: 40px;}
     footer a { color: var(--brand-gold); }
 
-    /* --- SMART ASSISTANT BOT --- */
     .assistant-bot { position: fixed; bottom: 20px; right: 20px; z-index: 1000; display: flex; flex-direction: column; align-items: flex-end; }
-    .bot-toggle {
-      background: var(--wa-green); color: #fff; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4); cursor: pointer; transition: var(--transition); border: 2px solid #fff; position: relative;
-    }
+    .bot-toggle { background: var(--wa-green); color: #fff; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4); cursor: pointer; transition: var(--transition); border: 2px solid #fff; }
     .bot-toggle:hover { transform: scale(1.05) translateY(-3px); background: var(--wa-hover); }
     .bot-toggle svg { width: 32px; height: 32px; fill: currentColor; }
-    .bot-toggle::after { content: ''; position: absolute; top: 0; right: 0; width: 14px; height: 14px; background: var(--brand-gold); border-radius: 50%; border: 2px solid #fff; }
-    .bot-window {
-      display: none; width: 320px; background: #fff; border-radius: var(--radius-lg); box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-      margin-bottom: 15px; overflow: hidden; border: 1px solid rgba(0,0,0,0.1); flex-direction: column;
-      transform: translateY(20px); opacity: 0; transition: all 0.3s ease; pointer-events: none;
-    }
+    .bot-window { display: none; width: 320px; background: #fff; border-radius: var(--radius-lg); box-shadow: 0 10px 30px rgba(0,0,0,0.2); margin-bottom: 15px; overflow: hidden; border: 1px solid rgba(0,0,0,0.1); flex-direction: column; transform: translateY(20px); opacity: 0; transition: all 0.3s ease; pointer-events: none; }
     .bot-window.active { display: flex; transform: translateY(0); opacity: 1; pointer-events: auto; }
     .bot-header { background: var(--brand-wood-dark); color: #fff; padding: 15px; display: flex; align-items: center; gap: 10px; }
     .bot-header h4 { font-size: var(--fs-sm); margin: 0; font-family: system-ui, sans-serif; }
@@ -247,10 +314,7 @@
     .bot-body { padding: 15px; max-height: 300px; overflow-y: auto; background: #f9f9f9; }
     .bot-message { background: #fff; padding: 10px; border-radius: 10px; border-bottom-left-radius: 2px; font-size: var(--fs-sm); margin-bottom: 10px; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
     .bot-options { display: flex; flex-direction: column; gap: 8px; }
-    .bot-option-btn {
-      background: #fff; border: 1px solid var(--brand-gold); color: var(--brand-wood); padding: 10px; border-radius: 8px;
-      font-size: var(--fs-xs); font-weight: 600; cursor: pointer; text-align: left; transition: 0.2s;
-    }
+    .bot-option-btn { background: #fff; border: 1px solid var(--brand-gold); color: var(--brand-wood); padding: 10px; border-radius: 8px; font-size: var(--fs-xs); font-weight: 600; cursor: pointer; text-align: left; transition: 0.2s; }
     .bot-option-btn:hover { background: var(--brand-gold); color: #fff; }
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -259,15 +323,13 @@
 </head>
 <body>
 
-  <!-- LOCATION SELECTOR MODAL (Shows on first load) -->
+  <!-- LOCATION MODAL -->
   <div class="location-modal" id="locationModal">
     <div class="location-content">
       <img src="https://i.postimg.cc/6pfHTBnb/764881288-122114354949313702-6698520272344866024-n.webp" alt="Heritage Logo">
       <h2>Welcome to Heritage Interiors</h2>
       <p>Please select your location so we can show you the right products and connect you to your local manager.</p>
-      <div class="location-options" id="locationOptions">
-        <!-- Buttons injected via JS -->
-      </div>
+      <div class="location-options" id="locationOptions"></div>
     </div>
   </div>
 
@@ -275,19 +337,26 @@
   <header>
     <div class="container nav">
       <a href="#" class="brand-wrapper">
-        <img src="https://i.postimg.cc/6pfHTBnb/764881288-122114354949313702-6698520272344866024-n.webp" alt="The Heritage Interiors Logo" class="brand-logo" />
+        <img src="https://i.postimg.cc/6pfHTBnb/764881288-122114354949313702-6698520272344866024-n.webp" alt="Logo" class="brand-logo" />
         <span class="brand-text brand-font">Heritage Interiors</span>
       </a>
       
-      <div class="nav-links">
-        <!-- Current Location Indicator -->
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="nav-links" id="navLinks">
         <div class="current-location" id="currentLocationBtn" onclick="changeLocation()">
-          📍 <span id="currentLocationName">Nairobi</span>
+          📍 <span id="currentLocationName">Loading...</span>
         </div>
+        <a href="#catalogue" onclick="closeMenu()">Catalogue</a>
+        <a href="#connect" onclick="closeMenu()">Contact</a>
         
-        <a href="#catalogue">Catalogue</a>
-        <a href="#connect">Catalogues & Socials</a>
-        <button onclick="openDesignModal()" class="wa-btn" style="color: white;">WhatsApp Us</button>
+        <!-- Cart Icon -->
+        <div class="cart-icon-wrapper" onclick="openCart()">
+          <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+          <span class="cart-badge" id="cartCount" style="display:none;">0</span>
+        </div>
       </div>
     </div>
   </header>
@@ -332,7 +401,7 @@
     <div class="container">
       <div class="section-header">
         <h2>Our Collections</h2>
-        <p>Browse our curated pieces. Tap any image to enlarge.</p>
+        <p>Browse our curated pieces. Add to cart or tap to enlarge.</p>
       </div>
       <div class="filters">
         <button class="filter-btn active" data-filter="all">All Pieces</button>
@@ -351,25 +420,12 @@
     <div class="container connect-grid">
       <div class="connect-card">
         <h3>📸 Visit Our Showcase</h3>
-        <p>Follow <a href="https://www.instagram.com/the_heritageinteriors" target="_blank" style="color: var(--brand-gold); font-weight:700;">@the_heritageinteriors</a> on Instagram for daily inspiration, behind-the-scenes, and new arrivals.</p>
-        <img src="https://i.postimg.cc/K8kVY6Q6/Gemini-Generated-Image-6klrmf6klrmf6klr.webp" alt="Heritage Interiors Showcase" class="showcase-image" />
+        <p>Follow <a href="https://www.instagram.com/the_heritageinteriors" target="_blank" style="color: var(--brand-gold); font-weight:700;">@the_heritageinteriors</a> for daily inspiration.</p>
+        <img src="https://i.postimg.cc/K8kVY6Q6/Gemini-Generated-Image-6klrmf6klrmf6klr.webp" alt="Showcase" class="showcase-image" />
         <a href="https://www.instagram.com/the_heritageinteriors" target="_blank" class="canva-btn" style="margin-top: 15px; background: var(--ig-gradient);">Follow us on Instagram</a>
       </div>
-
       <div class="connect-card">
-        <h3>Connect With Us</h3>
-        <p>Reach out on your favorite platform.</p>
-        <div class="social-links" style="margin-bottom: 24px;">
-          <a href="https://www.instagram.com/the_heritageinteriors" target="_blank" class="social-link">
-            <svg viewBox="0 0 24 24" fill="url(#ig-gradient)"><defs><linearGradient id="ig-gradient" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#f09433"/><stop offset="25%" stop-color="#e6683c"/><stop offset="50%" stop-color="#dc2743"/><stop offset="75%" stop-color="#cc2366"/><stop offset="100%" stop-color="#bc1888"/></linearGradient></defs><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-            Instagram (@the_heritageinteriors)
-          </a>
-          <a href="https://www.facebook.com/heritageinterios" target="_blank" class="social-link">
-            <svg viewBox="0 0 24 24" fill="#1877f2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-            Facebook Page
-          </a>
-        </div>
-        <h3 style="margin-top: 24px;">Full Digital Catalogues</h3>
+        <h3>Full Digital Catalogues</h3>
         <p>Browse our complete Canva catalogues for detailed dimensions and pricing.</p>
         <a href="https://canva.link/cr70tvr0smul46e" target="_blank" class="canva-btn">View Dining Sets (Canva)</a>
         <a href="https://canva.link/cr70tvr0smul46e" target="_blank" class="canva-btn">View Beds (Canva)</a>
@@ -389,7 +445,7 @@
   <!-- IMAGE LIGHTBOX OVERLAY -->
   <div id="lightbox" class="lightbox">
     <span class="lightbox-close">&times;</span>
-    <img class="lightbox-img" id="lightbox-img" src="" alt="Enlarged furniture view">
+    <img class="lightbox-img" id="lightbox-img" src="" alt="Enlarged view">
   </div>
 
   <!-- DESIGN REQUEST FORM MODAL -->
@@ -398,49 +454,40 @@
       <div class="modal-header">
         <button class="modal-close" onclick="closeDesignModal()">&times;</button>
         <h2>Start Your Design</h2>
-        <p id="modalLocationSubtitle">Tell us what you need, and we'll take it from there.</p>
+        <p id="modalLocationSubtitle">Tell us what you need.</p>
       </div>
       <div class="modal-body">
         <form id="designForm">
-          <div class="form-group">
-            <label>Your Name *</label>
-            <input type="text" id="d-name" required placeholder="e.g. Jane Doe" />
-          </div>
-          <div class="form-group">
-            <label>Phone Number *</label>
-            <input type="tel" id="d-phone" required placeholder="e.g. 0712 345 678" />
-          </div>
-          <div class="form-group">
-            <label>What do you need?</label>
-            <select id="d-category">
-              <option value="Dining Sets">Dining Sets</option>
-              <option value="Beds">Beds</option>
-              <option value="Sofas">Sofas</option>
-              <option value="Lighting & Lampshades">Lighting & Lampshades</option>
-              <option value="Décor & Flowers">Décor & Flowers</option>
-              <option value="A Full Room Makeover">A Full Room Makeover</option>
-              <option value="Custom Project / Other">Custom Project / Other</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>Estimated Budget (Optional)</label>
-            <select id="d-budget">
-              <option value="Not specified">Not specified</option>
-              <option value="Under KSh 20,000">Under KSh 20,000</option>
-              <option value="KSh 20,000 - 50,000">KSh 20,000 - 50,000</option>
-              <option value="KSh 50,000 - 100,000">KSh 50,000 - 100,000</option>
-              <option value="KSh 100,000+">KSh 100,000+</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>Specific Details / Custom Requests</label>
-            <textarea id="d-message" placeholder="Tell us about your space, preferred colors, wood types, or any specific dimensions..."></textarea>
-          </div>
-          <button type="submit" class="wa-btn" style="padding: 12px; font-size: var(--fs-sm); margin-top: 10px;">
-            Send Request via WhatsApp
-          </button>
+          <div class="form-group"><label>Your Name *</label><input type="text" id="d-name" required placeholder="e.g. Jane Doe" /></div>
+          <div class="form-group"><label>Phone Number *</label><input type="tel" id="d-phone" required placeholder="e.g. 0712 345 678" /></div>
+          <div class="form-group"><label>What do you need?</label><select id="d-category"><option value="Dining Sets">Dining Sets</option><option value="Beds">Beds</option><option value="Sofas">Sofas</option><option value="Lighting">Lighting</option><option value="Décor">Décor</option><option value="Full Room Makeover">Full Room Makeover</option></select></div>
+          <div class="form-group"><label>Estimated Budget</label><select id="d-budget"><option value="Not specified">Not specified</option><option value="Under KSh 20,000">Under KSh 20,000</option><option value="KSh 20,000 - 50,000">KSh 20,000 - 50,000</option><option value="KSh 50,000 - 100,000">KSh 50,000 - 100,000</option><option value="KSh 100,000+">KSh 100,000+</option></select></div>
+          <div class="form-group"><label>Specific Details</label><textarea id="d-message" placeholder="Tell us about your space..."></textarea></div>
+          <button type="submit" class="wa-btn" style="padding: 12px; margin-top: 10px;">Send Request via WhatsApp</button>
         </form>
       </div>
+    </div>
+  </div>
+
+  <!-- CART DRAWER & OVERLAY -->
+  <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h2>Your Cart</h2>
+      <button class="cart-close" onclick="closeCart()">&times;</button>
+    </div>
+    <div class="cart-items" id="cartItemsContainer">
+      <!-- Items injected here -->
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total:</span>
+        <span id="cartTotalAmount">KSh 0</span>
+      </div>
+      <button class="checkout-btn" onclick="checkoutWhatsApp()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Checkout on WhatsApp
+      </button>
     </div>
   </div>
 
@@ -455,13 +502,10 @@
         </div>
       </div>
       <div class="bot-body" id="botBody">
-        <div class="bot-message" id="botGreeting">
-          👋 Hello! I'm the Heritage Assistant. How can I help you today?
-        </div>
+        <div class="bot-message" id="botGreeting">👋 Hello! I'm the Heritage Assistant. How can I help you today?</div>
         <div class="bot-options" id="botOptions">
           <button class="bot-option-btn" onclick="botReply('pricing')">💰 How much is delivery?</button>
           <button class="bot-option-btn" onclick="botReply('custom')">🛠️ Can I customize the wood?</button>
-          <button class="bot-option-btn" onclick="botReply('catalog')">📖 Can I see the full catalogue?</button>
           <button class="bot-option-btn" onclick="botReply('human')">💬 I want to talk to a human</button>
         </div>
       </div>
@@ -472,62 +516,56 @@
   </div>
 
   <!-- JAVASCRIPT -->
-    <script>
-    // Fallback data in case fetch fails (e.g., when opening locally without a server)
+  <script>
+    // Fallback data
     const FALLBACK_PRODUCTS = [
-      {
-        "id": "p1",
-        "category": "dining",
-        "badge": "Top Seller",
-        "name": "Classic Hardwood 6-Seater",
-        "description": "Timeless solid wood dining table accompanied by 6 fully upholstered chairs. Perfect for family meals and hosting guests.",
-        "price": "From KSh 75,000",
-        "image": "https://i.postimg.cc/K8kVY6Q6/Gemini-Generated-Image-6klrmf6klrmf6klr.webp",
-        "locations": ["nairobi"]
-      },
-      {
-        "id": "p1797078297355",
-        "category": "dining",
-        "badge": "New",
-        "name": "Heritage Flat Dining Set",
-        "description": "Made of real Mahoganny",
-        "price": "From Ksh 52000",
-        "image": "https://i.postimg.cc/K8kVY6Q6/Gemini-Generated-Image-6klrmf6klrmf6klr.webp", // Note: Using placeholder for the broken GitHub link
-        "locations": ["mombasa"]
-      }
+      { "id": "p1", "category": "dining", "badge": "Top Seller", "name": "Classic Hardwood 6-Seater", "description": "Timeless solid wood dining table accompanied by 6 fully upholstered chairs.", "price": "75000", "image": "https://i.postimg.cc/K8kVY6Q6/Gemini-Generated-Image-6klrmf6klrmf6klr.webp", "locations": ["nairobi"] },
+      { "id": "p1797078297355", "category": "dining", "badge": "New", "name": "Heritage Flat Dining Set", "description": "Made of real Mahoganny", "price": "52000", "image": "https://i.postimg.cc/K8kVY6Q6/Gemini-Generated-Image-6klrmf6klrmf6klr.webp", "locations": ["mombasa"] }
     ];
 
     let allProducts = [];
     let allLocations = [];
     let currentLocation = null;
+    let cart = [];
 
-    // 1. Initialize Data
+    // Navigation Logic
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    
+    menuToggle.addEventListener('click', () => {
+      menuToggle.classList.toggle('active');
+      navLinks.classList.toggle('active');
+    });
+
+    function closeMenu() {
+      menuToggle.classList.remove('active');
+      navLinks.classList.remove('active');
+    }
+
+    // Initialize Data
     async function init() {
       try {
-        // Load Locations
         const locRes = await fetch('locations.json');
         if (!locRes.ok) throw new Error("Locations fetch failed");
         allLocations = await locRes.json();
         
-        // Load Products
         const prodRes = await fetch('products.json');
         if (!prodRes.ok) throw new Error("Products fetch failed");
         allProducts = await prodRes.json();
-
       } catch (error) {
-        console.warn("Fetch failed (likely due to local file permissions). Using fallback data.", error);
-        
-        // Fallback locations
+        console.warn("Fetch failed. Using fallback data.", error);
         allLocations = [
-          { "id": "nairobi", "name": "Nairobi", "description": "Same-day delivery & consultations available.", "contactName": "Nairobi Team", "whatsapp": "254727211191" },
-          { "id": "mombasa", "name": "Mombasa", "description": "Nationwide delivery with trusted coastal partners.", "contactName": "Coastal Manager", "whatsapp": "254712345678" }
+          { "id": "nairobi", "name": "Nairobi", "description": "Same-day delivery.", "contactName": "Nairobi Team", "whatsapp": "254727211191" },
+          { "id": "mombasa", "name": "Mombasa", "description": "Coastal delivery.", "contactName": "Coastal Manager", "whatsapp": "254712345678" }
         ];
-        
-        // Fallback products
         allProducts = FALLBACK_PRODUCTS;
       }
 
-      // Check if user already selected a location
+      // Load cart from memory
+      const savedCart = localStorage.getItem('heritage_cart');
+      if (savedCart) cart = JSON.parse(savedCart);
+      updateCartUI();
+
       const savedLoc = localStorage.getItem('heritage_location');
       if (savedLoc && allLocations.find(l => l.id === savedLoc)) {
         setLocation(savedLoc);
@@ -536,7 +574,7 @@
       }
     }
 
-    // 2. Location Modal Logic
+    // Location Logic
     function showLocationModal() {
       const optionsDiv = document.getElementById('locationOptions');
       optionsDiv.innerHTML = allLocations.map(loc => `
@@ -552,52 +590,34 @@
       currentLocation = allLocations.find(l => l.id === locId);
       localStorage.setItem('heritage_location', locId);
       document.getElementById('locationModal').style.display = 'none';
-      
-      // Update UI
       document.getElementById('currentLocationName').innerText = currentLocation.name;
       document.getElementById('botStatus').innerText = `Online • ${currentLocation.contactName}`;
       document.getElementById('footerWhatsAppLink').innerText = currentLocation.whatsapp;
       
-      // Update WhatsApp links globally
-      updateWhatsAppLinks();
+      // Clear cart if location changes (since products differ)
+      if (cart.length > 0) {
+        cart = [];
+        localStorage.removeItem('heritage_cart');
+        updateCartUI();
+        alert("Your cart has been cleared because you changed locations.");
+      }
       
-      // Render filtered products
       renderCards();
     }
 
     function changeLocation() {
       localStorage.removeItem('heritage_location');
       showLocationModal();
+      closeMenu();
     }
 
-    // 3. WhatsApp Link Builder
-    function buildWhatsAppUrl(item, customMsg = null) {
-      if (!currentLocation) return "#"; // Fallback
-      const message = customMsg || `Hello The Heritage Interiors (${currentLocation.name}), I am interested in "${item.name}" (${item.price}). Please share more details.`;
-      return `https://wa.me/${currentLocation.whatsapp}?text=${encodeURIComponent(message)}`;
-    }
-
-    function updateWhatsAppLinks() {
-      const navBtn = document.querySelector('.nav-links .wa-btn');
-      if(navBtn) {
-        navBtn.onclick = () => openDesignModal();
-      }
-    }
-
-    // 4. Render Cards (Filtered by Category AND Location)
+    // Product Rendering
     function renderCards(filter = "all") {
       const grid = document.getElementById("product-grid");
       if (!currentLocation || allProducts.length === 0) return; 
       
-      // Filter by Location first
-      let locFiltered = allProducts.filter(item => 
-        item.locations && item.locations.includes(currentLocation.id)
-      );
-
-      // Then filter by Category
-      if (filter !== "all") {
-        locFiltered = locFiltered.filter(item => item.category === filter);
-      }
+      let locFiltered = allProducts.filter(item => item.locations && item.locations.includes(currentLocation.id));
+      if (filter !== "all") locFiltered = locFiltered.filter(item => item.category === filter);
 
       if (locFiltered.length === 0) {
         grid.innerHTML = `<p style='grid-column: 1/-1; text-align: center;'>No items available in ${currentLocation.name} for this category yet.</p>`;
@@ -612,57 +632,154 @@
           <div class="product-info">
             <span class="product-category">${item.badge}</span>
             <h3 class="product-title">${item.name}</h3>
-            <p class="product-desc">${item.description}</p>
             <div class="product-footer">
-              <span class="price">${item.price}</span>
-              <a href="${buildWhatsAppUrl(item)}" target="_blank" class="wa-btn">Enquire</a>
+              <span class="price">KSh ${parseInt(item.price).toLocaleString()}</span>
+              <div class="action-btns">
+                <button class="add-cart-btn" onclick="addToCart('${item.id}')">Add to Cart</button>
+                <a href="https://wa.me/${currentLocation.whatsapp}?text=${encodeURIComponent(`Hi, I'm interested in ${item.name}.`)}" target="_blank" class="wa-btn">Enquire</a>
+              </div>
             </div>
           </div>
         </article>
       `).join("");
     }
 
-    // 5. Lightbox
+    // Cart Logic
+    function addToCart(productId) {
+      const product = allProducts.find(p => p.id === productId);
+      if (!product) return;
+
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+      
+      localStorage.setItem('heritage_cart', JSON.stringify(cart));
+      updateCartUI();
+      openCart(); // Open cart drawer automatically
+    }
+
+    function updateCartUI() {
+      const countEl = document.getElementById('cartCount');
+      const container = document.getElementById('cartItemsContainer');
+      const totalEl = document.getElementById('cartTotalAmount');
+
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      if (totalItems > 0) {
+        countEl.innerText = totalItems;
+        countEl.style.display = 'flex';
+      } else {
+        countEl.style.display = 'none';
+      }
+
+      if (cart.length === 0) {
+        container.innerHTML = `<div class="empty-cart-msg">Your cart is empty.</div>`;
+        totalEl.innerText = "KSh 0";
+        return;
+      }
+
+      let total = 0;
+      container.innerHTML = cart.map(item => {
+        total += (parseInt(item.price) * item.qty);
+        return `
+          <div class="cart-item">
+            <img src="${item.image}" alt="${item.name}">
+            <div class="cart-item-info">
+              <div class="cart-item-title">${item.name}</div>
+              <div class="cart-item-price">KSh ${parseInt(item.price).toLocaleString()}</div>
+              <div class="cart-item-controls">
+                <button class="qty-btn" onclick="changeQty('${item.id}', -1)">-</button>
+                <span class="item-qty">${item.qty}</span>
+                <button class="qty-btn" onclick="changeQty('${item.id}', 1)">+</button>
+                <button class="remove-item" onclick="removeItem('${item.id}')">Remove</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+      
+      totalEl.innerText = `KSh ${total.toLocaleString()}`;
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (item) {
+        item.qty += delta;
+        if (item.qty <= 0) removeItem(id);
+        else {
+          localStorage.setItem('heritage_cart', JSON.stringify(cart));
+          updateCartUI();
+        }
+      }
+    }
+
+    function removeItem(id) {
+      cart = cart.filter(i => i.id !== id);
+      localStorage.setItem('heritage_cart', JSON.stringify(cart));
+      updateCartUI();
+    }
+
+    function openCart() {
+      document.getElementById('cartDrawer').classList.add('active');
+      document.getElementById('cartOverlay').classList.add('active');
+    }
+
+    function closeCart() {
+      document.getElementById('cartDrawer').classList.remove('active');
+      document.getElementById('cartOverlay').classList.remove('active');
+    }
+
+    // WhatsApp Checkout
+    function checkoutWhatsApp() {
+      if (cart.length === 0 || !currentLocation) return;
+
+      let message = `*New Order - The Heritage Interiors*%0A`;
+      message += `*Location:* ${currentLocation.name}%0A%0A`;
+      
+      let total = 0;
+      cart.forEach(item => {
+        const itemTotal = parseInt(item.price) * item.qty;
+        total += itemTotal;
+        message += `▪️ ${item.qty}x ${item.name} (KSh ${itemTotal.toLocaleString()})%0A`;
+      });
+      
+      message += `%0A*Total Estimated:* KSh ${total.toLocaleString()}%0A%0A`;
+      message += `Please confirm delivery and payment details.`;
+
+      const waUrl = `https://wa.me/${currentLocation.whatsapp}?text=${message}`;
+      window.open(waUrl, '_blank');
+    }
+
+    // Other UI Logic (Lightbox, Modals, Bot)
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
-    function openLightbox(src, alt) {
-      lightboxImg.src = src; lightboxImg.alt = alt;
-      lightbox.classList.add('active'); document.body.style.overflow = 'hidden';
-    }
-    function closeLightbox() {
-      lightbox.classList.remove('active'); document.body.style.overflow = '';
-    }
+    function openLightbox(src, alt) { lightboxImg.src = src; lightboxImg.alt = alt; lightbox.classList.add('active'); }
+    function closeLightbox() { lightbox.classList.remove('active'); }
     lightbox.addEventListener('click', (e) => { if (e.target !== lightboxImg) closeLightbox(); });
 
-    // 6. Design Modal
     const designModal = document.getElementById('designModal');
     function openDesignModal() { 
       if(!currentLocation) { showLocationModal(); return; }
       document.getElementById('modalLocationSubtitle').innerText = `Sending to our ${currentLocation.name} team...`;
       designModal.classList.add('active'); 
-      document.body.style.overflow = 'hidden'; 
     }
-    function closeDesignModal() { designModal.classList.remove('active'); document.body.style.overflow = ''; }
+    function closeDesignModal() { designModal.classList.remove('active'); }
     designModal.addEventListener('click', (e) => { if (e.target === designModal) closeDesignModal(); });
 
     document.getElementById('designForm').addEventListener('submit', function(e) {
       e.preventDefault();
       if (!currentLocation) return;
-
       const name = document.getElementById('d-name').value;
       const phone = document.getElementById('d-phone').value;
       const category = document.getElementById('d-category').value;
-      const budget = document.getElementById('d-budget').value;
       const message = document.getElementById('d-message').value;
-      
-      let waMessage = `*New Design Request (${currentLocation.name})*%0A%0A*Name:* ${name}%0A*Phone:* ${phone}%0A*Interested In:* ${category}%0A*Budget:* ${budget}%0A`;
-      if (message.trim() !== "") { waMessage += `*Details:* ${message}%0A`; }
-      
+      let waMessage = `*New Design Request (${currentLocation.name})*%0A%0A*Name:* ${name}%0A*Phone:* ${phone}%0A*Interested In:* ${category}%0A*Details:* ${message}`;
       window.open(`https://wa.me/${currentLocation.whatsapp}?text=${waMessage}`, '_blank');
       closeDesignModal(); this.reset();
     });
 
-    // 7. Filters
     document.querySelectorAll(".filter-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
@@ -671,34 +788,24 @@
       });
     });
 
-    // 8. Smart Assistant Bot Logic
     const botWindow = document.getElementById('botWindow');
     const botBody = document.getElementById('botBody');
-    
-    function toggleBot() {
-      botWindow.classList.toggle('active');
-    }
+    function toggleBot() { botWindow.classList.toggle('active'); }
 
     function botReply(type) {
       if (!currentLocation) { showLocationModal(); return; }
-      
-      const optionsDiv = document.getElementById('botOptions');
-      optionsDiv.style.display = 'none'; 
-
+      document.getElementById('botOptions').style.display = 'none'; 
       let reply = "";
       let showHumanBtn = false;
 
       if (type === 'pricing') {
-        reply = `Delivery fees within ${currentLocation.name} depend on your exact location. For exact pricing, chat with our ${currentLocation.name} team on WhatsApp.`;
+        reply = `Delivery fees within ${currentLocation.name} depend on your exact location. Chat with our ${currentLocation.name} team.`;
         showHumanBtn = true;
       } else if (type === 'custom') {
         reply = "Yes! We can customize wood stains (Mahogany, Oak, Walnut) and fabrics. Mention your preference when you chat with us.";
         showHumanBtn = true;
-      } else if (type === 'catalog') {
-        reply = "You can view our full Canva catalogues on the page. Or click below to ask us directly for a specific item.";
-        showHumanBtn = true;
       } else if (type === 'human') {
-        window.open(`https://wa.me/${currentLocation.whatsapp}?text=Hello%20Heritage%20Interiors%2C%20I%20have%20a%20question%20about%20your%20furniture.`, '_blank');
+        window.open(`https://wa.me/${currentLocation.whatsapp}?text=Hello%20Heritage%20Interiors%2C%20I%20have%20a%20question.`, '_blank');
         return;
       }
 
@@ -709,7 +816,7 @@
 
       if (showHumanBtn) {
         const waBtn = document.createElement('a');
-        waBtn.href = `https://wa.me/${currentLocation.whatsapp}?text=Hello%20Heritage%20Interiors%2C%20I%20was%20chatting%20with%20your%20assistant%20and%20have%20a%20question.`;
+        waBtn.href = `https://wa.me/${currentLocation.whatsapp}?text=Hello%20Heritage%20Interiors%2C%20I%20was%20chatting%20with%20your%20assistant.`;
         waBtn.target = '_blank';
         waBtn.className = 'wa-btn';
         waBtn.style.marginTop = '10px';
@@ -717,11 +824,9 @@
         waBtn.innerText = `💬 Chat with ${currentLocation.contactName}`;
         botBody.appendChild(waBtn);
       }
-      
       botBody.scrollTop = botBody.scrollHeight;
     }
 
-    // Start the app
     init();
   </script>
 </body>
