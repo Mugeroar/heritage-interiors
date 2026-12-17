@@ -34,5 +34,19 @@
     "locations": [
       "mombasa"
     ]
+  },
+  {
+    "id": "p1797512215707",
+    "category": "sofas",
+    "badge": "New",
+    "name": "The Heritage Chesterfield 3-Seater",
+    "description": "Comfortable 3 seater chesterfield sofa, for all your living room needs",
+    "price": "35000",
+    "image": "https://github.com/user-attachments/assets/73fadfd1-abe3-4afe-8863-0512082940a0",
+    "locations": [
+      "nairobi",
+      "mombasa",
+      "ngong"
+    ]
   }
 ]
