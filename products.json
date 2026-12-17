@@ -1,17 +1,5 @@
 [
   {
-    "id": "p1",
-    "category": "dining",
-    "badge": "Top Seller",
-    "name": "Classic Hardwood 6-Seater",
-    "description": "Timeless solid wood dining table accompanied by 6 fully upholstered chairs. Perfect for family meals and hosting guests.",
-    "price": "From KSh 75,000",
-    "image": "https://i.postimg.cc/K8kVY6Q6/Gemini-Generated-Image-6klrmf6klrmf6klr.webp",
-    "locations": [
-      "nairobi"
-    ]
-  },
-  {
     "id": "p1797078297355",
     "category": "dining",
     "badge": "New",
