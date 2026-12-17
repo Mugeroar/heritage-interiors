@@ -193,9 +193,10 @@
       background: #fff; border-radius: var(--radius-lg); overflow: hidden;
       box-shadow: var(--shadow-sm); transition: var(--transition);
       display: flex; flex-direction: column; border: 1px solid rgba(0,0,0,0.03);
+      cursor: pointer;
     }
     .product-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
-    .product-img-wrapper { position: relative; width: 100%; padding-top: 100%; overflow: hidden; cursor: pointer; }
+    .product-img-wrapper { position: relative; width: 100%; padding-top: 100%; overflow: hidden; }
     .product-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; background: var(--brand-sage-light); transition: transform 0.4s ease; }
     .product-card:hover .product-img { transform: scale(1.05); }
     .product-info { padding: 12px; display: flex; flex-direction: column; flex-grow: 1; }
@@ -220,6 +221,54 @@
       flex: 1;
     }
     .add-cart-btn:hover { background: var(--brand-gold); color: var(--brand-wood-dark); }
+
+    /* --- PRODUCT DESCRIPTION MODAL --- */
+    .product-modal-overlay {
+      display: none; position: fixed; z-index: 12000; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(44, 33, 24, 0.75); backdrop-filter: blur(6px);
+      align-items: center; justify-content: center; padding: 20px;
+      opacity: 0; transition: opacity 0.3s ease;
+    }
+    .product-modal-overlay.active { display: flex; opacity: 1; }
+    .product-modal-content {
+      background: #fff; width: 100%; max-width: 700px; border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md); overflow: hidden; position: relative;
+      transform: translateY(20px); transition: transform 0.3s ease;
+      max-height: 90vh; overflow-y: auto; display: flex; flex-direction: column;
+    }
+    .product-modal-overlay.active .product-modal-content { transform: translateY(0); }
+    @media (min-width: 600px) { .product-modal-content { flex-direction: row; } }
+    .product-modal-img {
+      width: 100%; height: 250px; object-fit: cover; background: var(--brand-sage-light);
+    }
+    @media (min-width: 600px) { .product-modal-img { width: 45%; height: auto; min-height: 300px; } }
+    .product-modal-info {
+      padding: 20px; flex: 1; display: flex; flex-direction: column;
+    }
+    .product-modal-info h2 { font-size: var(--fs-xl); margin-bottom: 8px; color: var(--brand-wood-dark); }
+    .product-modal-info .modal-category {
+      font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--brand-gold); font-weight: 700; margin-bottom: 8px;
+    }
+    .product-modal-info .modal-desc {
+      font-size: var(--fs-sm); color: var(--text-muted); line-height: 1.6;
+      margin-bottom: 16px; flex-grow: 1;
+    }
+    .product-modal-info .modal-price {
+      font-size: var(--fs-lg); font-weight: 700; color: var(--brand-wood);
+      margin-bottom: 16px;
+    }
+    .product-modal-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .product-modal-actions .wa-btn,
+    .product-modal-actions .add-cart-btn { flex: 1; padding: 12px 16px; font-size: var(--fs-sm); }
+    .product-modal-close {
+      position: absolute; top: 12px; right: 16px; background: rgba(255,255,255,0.9);
+      border: none; width: 36px; height: 36px; border-radius: 50%;
+      font-size: 1.5rem; line-height: 1; cursor: pointer; color: var(--brand-wood);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: var(--shadow-sm); transition: var(--transition); z-index: 1;
+    }
+    .product-modal-close:hover { background: var(--brand-gold); color: #fff; }
 
     /* --- LIGHTBOX --- */
     .lightbox { display: none; position: fixed; z-index: 9999; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(5px); align-items: center; justify-content: center; padding: 20px; opacity: 0; transition: opacity 0.3s ease; }
@@ -479,7 +528,7 @@
     <div class="container">
       <div class="section-header">
         <h2>Our Collections</h2>
-        <p>Browse our curated pieces. Add to cart or tap to enlarge.</p>
+        <p>Browse our curated pieces. Tap any product for full details, add to cart, or enquire.</p>
       </div>
       <div class="filters">
         <button class="filter-btn active" data-filter="all">All Pieces</button>
@@ -558,6 +607,23 @@
       </div>
     </div>
   </footer>
+
+  <!-- PRODUCT DESCRIPTION MODAL -->
+  <div class="product-modal-overlay" id="productModal">
+    <div class="product-modal-content">
+      <button class="product-modal-close" onclick="closeProductModal()">&times;</button>
+      <img class="product-modal-img" id="productModalImg" src="" alt="" />
+      <div class="product-modal-info">
+        <div class="modal-category" id="productModalCategory"></div>
+        <h2 id="productModalTitle"></h2>
+        <p class="modal-desc" id="productModalDesc"></p>
+        <div class="modal-price" id="productModalPrice"></div>
+        <div class="product-modal-actions" id="productModalActions">
+          <!-- Buttons injected dynamically -->
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- IMAGE LIGHTBOX OVERLAY -->
   <div id="lightbox" class="lightbox">
@@ -639,8 +705,8 @@
 
     // Fallback data
     const FALLBACK_PRODUCTS = [
-      { "id": "p1", "category": "dining", "badge": "Top Seller", "name": "Classic Hardwood 6-Seater", "description": "Timeless solid wood dining table accompanied by 6 fully upholstered chairs.", "price": "75000", "image": "https://i.postimg.cc/K8kVY6Q6/Gemini-Generated-Image-6klrmf6klrmf6klr.webp", "locations": ["nairobi"] },
-      { "id": "p1797078297355", "category": "dining", "badge": "New", "name": "Heritage Flat Dining Set", "description": "Made of real Mahoganny", "price": "52000", "image": "https://i.postimg.cc/K8kVY6Q6/Gemini-Generated-Image-6klrmf6klrmf6klr.webp", "locations": ["mombasa"] }
+      { "id": "p1", "category": "dining", "badge": "Top Seller", "name": "Classic Hardwood 6-Seater", "description": "Timeless solid wood dining table accompanied by 6 fully upholstered chairs. Crafted from premium mahogany with a natural stain finish.", "price": "75000", "image": "https://i.postimg.cc/K8kVY6Q6/Gemini-Generated-Image-6klrmf6klrmf6klr.webp", "locations": ["nairobi"] },
+      { "id": "p1797078297355", "category": "dining", "badge": "New", "name": "Heritage Flat Dining Set", "description": "Made of real Mahoganny. Sleek flat-profile table with matching chairs.", "price": "52000", "image": "https://i.postimg.cc/K8kVY6Q6/Gemini-Generated-Image-6klrmf6klrmf6klr.webp", "locations": ["mombasa"] }
     ];
 
     let allProducts = [];
@@ -744,8 +810,8 @@
       }
 
       grid.innerHTML = locFiltered.map(item => `
-        <article class="product-card">
-          <div class="product-img-wrapper" onclick="openLightbox('${item.image}', '${item.name}')">
+        <article class="product-card" onclick="openProductModal('${item.id}')">
+          <div class="product-img-wrapper">
             <img src="${item.image}" alt="${item.name}" class="product-img" loading="lazy" />
           </div>
           <div class="product-info">
@@ -754,14 +820,50 @@
             <div class="product-footer">
               <span class="price">KSh ${parseInt(item.price).toLocaleString()}</span>
               <div class="action-btns">
-                <button class="add-cart-btn" onclick="addToCart('${item.id}')">Add to Cart</button>
-                <a href="https://wa.me/${currentLocation.whatsapp}?text=${encodeURIComponent(`Hi, I'm interested in ${item.name}.`)}" target="_blank" class="wa-btn">Enquire</a>
+                <button class="add-cart-btn" onclick="event.stopPropagation(); addToCart('${item.id}')">Add to Cart</button>
+                <a href="https://wa.me/${currentLocation.whatsapp}?text=${encodeURIComponent(`Hi, I'm interested in ${item.name}.`)}" target="_blank" class="wa-btn" onclick="event.stopPropagation();">Enquire</a>
               </div>
             </div>
           </div>
         </article>
       `).join("");
     }
+
+    // --- PRODUCT MODAL LOGIC ---
+    const productModal = document.getElementById('productModal');
+    const productModalImg = document.getElementById('productModalImg');
+    const productModalCategory = document.getElementById('productModalCategory');
+    const productModalTitle = document.getElementById('productModalTitle');
+    const productModalDesc = document.getElementById('productModalDesc');
+    const productModalPrice = document.getElementById('productModalPrice');
+    const productModalActions = document.getElementById('productModalActions');
+
+    function openProductModal(productId) {
+      const product = allProducts.find(p => p.id === productId);
+      if (!product || !currentLocation) return;
+
+      productModalImg.src = product.image;
+      productModalImg.alt = product.name;
+      productModalCategory.innerText = product.badge || product.category;
+      productModalTitle.innerText = product.name;
+      productModalDesc.innerText = product.description || "No description available.";
+      productModalPrice.innerText = `KSh ${parseInt(product.price).toLocaleString()}`;
+
+      productModalActions.innerHTML = `
+        <button class="add-cart-btn" onclick="addToCart('${product.id}'); closeProductModal();">Add to Cart</button>
+        <a href="https://wa.me/${currentLocation.whatsapp}?text=${encodeURIComponent(`Hi, I'm interested in ${product.name}.`)}" target="_blank" class="wa-btn" onclick="closeProductModal();">Enquire on WhatsApp</a>
+      `;
+
+      productModal.classList.add('active');
+    }
+
+    function closeProductModal() {
+      productModal.classList.remove('active');
+    }
+
+    productModal.addEventListener('click', (e) => {
+      if (e.target === productModal) closeProductModal();
+    });
 
     // Cart Logic
     function addToCart(productId) {
@@ -777,7 +879,7 @@
       
       localStorage.setItem('heritage_cart', JSON.stringify(cart));
       updateCartUI();
-      openCart(); // Open cart drawer automatically
+      openCart();
     }
 
     function updateCartUI() {
@@ -850,7 +952,7 @@
       document.getElementById('cartOverlay').classList.remove('active');
     }
 
-    // WhatsApp Checkout (Highly Responsive & Formatted)
+    // WhatsApp Checkout
     function checkoutWhatsApp() {
       if (cart.length === 0 || !currentLocation) return;
 
@@ -870,11 +972,6 @@
 
       const waUrl = `https://wa.me/${currentLocation.whatsapp}?text=${message}`;
       window.open(waUrl, '_blank');
-      
-      // Optional: Clear cart after checkout
-      // cart = [];
-      // localStorage.removeItem('heritage_cart');
-      // updateCartUI();
     }
 
     // Other UI Logic (Lightbox, Modals, Bot)
