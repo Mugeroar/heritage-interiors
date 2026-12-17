@@ -48,5 +48,33 @@
       "mombasa",
       "ngong"
     ]
+  },
+  {
+    "id": "p1797512368888",
+    "category": "sofas",
+    "badge": "Best Value",
+    "name": "The Heritage Cloud 2-Seater",
+    "description": "Best Seat For All your living room needs",
+    "price": "35000",
+    "image": "https://github.com/user-attachments/assets/73a892ca-ebf4-4dd8-a850-45f7590a3f97",
+    "locations": [
+      "nairobi",
+      "mombasa",
+      "ngong"
+    ]
+  },
+  {
+    "id": "p1797512456782",
+    "category": "beds",
+    "badge": "Real Wood",
+    "name": "The Heritage Grand Panel Bed",
+    "description": "Available for all Families and Sizes",
+    "price": "55000",
+    "image": "https://github.com/user-attachments/assets/8d5f5219-8963-453e-9d97-fd41d1b3ccac",
+    "locations": [
+      "nairobi",
+      "mombasa",
+      "ngong"
+    ]
   }
 ]
