@@ -25,6 +25,9 @@
       --text-muted: #665c54;
       --wa-green: #25d366;
       --wa-hover: #1ebe5d;
+      --wa-bg: #e5ddd5;
+      --wa-bubble-out: #dcf8c6;
+      --wa-bubble-in: #ffffff;
       --ig-gradient: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
 
       --fs-xs: clamp(0.6rem, 0.55rem + 0.2vw, 0.75rem);
@@ -240,6 +243,7 @@
     @media (min-width: 600px) { .product-modal-content { flex-direction: row; } }
     .product-modal-img {
       width: 100%; height: 250px; object-fit: cover; background: var(--brand-sage-light);
+      cursor: zoom-in;
     }
     @media (min-width: 600px) { .product-modal-img { width: 45%; height: auto; min-height: 300px; } }
     .product-modal-info {
@@ -429,20 +433,88 @@
     .footer-socials svg { width: 18px; height: 18px; fill: var(--brand-cream); transition: var(--transition); }
     .footer-socials a:hover svg { fill: var(--brand-wood-dark); }
 
+    /* --- WHATSAPP-STYLE ASSISTANT BOT --- */
     .assistant-bot { position: fixed; bottom: 20px; right: 20px; z-index: 1000; display: flex; flex-direction: column; align-items: flex-end; }
-    .bot-toggle { background: var(--wa-green); color: #fff; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4); cursor: pointer; transition: var(--transition); border: 2px solid #fff; }
+    .bot-toggle { background: var(--wa-green); color: #fff; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4); cursor: pointer; transition: var(--transition); border: 2px solid #fff; position: relative; }
     .bot-toggle:hover { transform: scale(1.05) translateY(-3px); background: var(--wa-hover); }
     .bot-toggle svg { width: 32px; height: 32px; fill: currentColor; }
-    .bot-window { display: none; width: 320px; background: #fff; border-radius: var(--radius-lg); box-shadow: 0 10px 30px rgba(0,0,0,0.2); margin-bottom: 15px; overflow: hidden; border: 1px solid rgba(0,0,0,0.1); flex-direction: column; transform: translateY(20px); opacity: 0; transition: all 0.3s ease; pointer-events: none; }
+    .bot-toggle::after {
+      content: ''; position: absolute; top: 2px; right: 2px; width: 12px; height: 12px;
+      background: #4ade80; border-radius: 50%; border: 2px solid #fff;
+    }
+    .bot-window {
+      display: none; width: 340px; max-width: calc(100vw - 40px);
+      background: #fff; border-radius: var(--radius-lg);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2); margin-bottom: 15px; overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.1); flex-direction: column;
+      transform: translateY(20px); opacity: 0; transition: all 0.3s ease;
+      pointer-events: none;
+    }
     .bot-window.active { display: flex; transform: translateY(0); opacity: 1; pointer-events: auto; }
-    .bot-header { background: var(--brand-wood-dark); color: #fff; padding: 15px; display: flex; align-items: center; gap: 10px; }
-    .bot-header h4 { font-size: var(--fs-sm); margin: 0; font-family: system-ui, sans-serif; }
-    .bot-header p { font-size: 0.7rem; color: #b8a99a; margin: 0; }
-    .bot-body { padding: 15px; max-height: 300px; overflow-y: auto; background: #f9f9f9; }
-    .bot-message { background: #fff; padding: 10px; border-radius: 10px; border-bottom-left-radius: 2px; font-size: var(--fs-sm); margin-bottom: 10px; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
-    .bot-options { display: flex; flex-direction: column; gap: 8px; }
-    .bot-option-btn { background: #fff; border: 1px solid var(--brand-gold); color: var(--brand-wood); padding: 10px; border-radius: 8px; font-size: var(--fs-xs); font-weight: 600; cursor: pointer; text-align: left; transition: 0.2s; }
-    .bot-option-btn:hover { background: var(--brand-gold); color: #fff; }
+    .bot-header {
+      background: #075e54; color: #fff; padding: 12px 15px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .bot-header .bot-avatar {
+      width: 40px; height: 40px; border-radius: 50%; object-fit: cover;
+      border: 2px solid rgba(255,255,255,0.3);
+    }
+    .bot-header-info { flex: 1; min-width: 0; }
+    .bot-header h4 { font-size: var(--fs-sm); margin: 0; font-family: system-ui, sans-serif; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bot-header p {
+      font-size: 0.7rem; color: #b8e6d5; margin: 2px 0 0;
+      display: flex; align-items: center; gap: 4px;
+    }
+    .bot-header p .online-dot {
+      width: 7px; height: 7px; background: #4ade80; border-radius: 50%;
+      display: inline-block; animation: pulse-dot 1.5s infinite;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(1.2); }
+    }
+    .bot-body {
+      padding: 15px; max-height: 340px; overflow-y: auto;
+      background-color: var(--wa-bg);
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .bot-message {
+      background: var(--wa-bubble-in); padding: 10px 12px; border-radius: 12px;
+      border-bottom-left-radius: 2px; font-size: var(--fs-sm); margin-bottom: 10px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08); max-width: 85%;
+      position: relative; word-wrap: break-word;
+    }
+    .bot-message.user-bubble {
+      background: var(--wa-bubble-out); margin-left: auto;
+      border-bottom-left-radius: 12px; border-bottom-right-radius: 2px;
+    }
+    .bot-message .msg-time {
+      display: block; font-size: 0.6rem; color: #999; text-align: right;
+      margin-top: 3px; line-height: 1;
+    }
+    .bot-options { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+    .bot-option-btn {
+      background: #fff; border: 1px solid #ccc; color: #075e54;
+      padding: 10px 12px; border-radius: 20px; font-size: var(--fs-xs);
+      font-weight: 600; cursor: pointer; text-align: left; transition: 0.2s;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .bot-option-btn:hover { background: #075e54; color: #fff; border-color: #075e54; }
+    .bot-typing {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 10px 14px; background: var(--wa-bubble-in); border-radius: 12px;
+      border-bottom-left-radius: 2px; margin-bottom: 10px; width: fit-content;
+    }
+    .bot-typing span {
+      width: 7px; height: 7px; background: #999; border-radius: 50%;
+      animation: typing-bounce 1.4s infinite ease-in-out both;
+    }
+    .bot-typing span:nth-child(1) { animation-delay: -0.32s; }
+    .bot-typing span:nth-child(2) { animation-delay: -0.16s; }
+    @keyframes typing-bounce {
+      0%, 80%, 100% { transform: scale(0); opacity: 0.5; }
+      40% { transform: scale(1); opacity: 1; }
+    }
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -612,7 +684,7 @@
   <div class="product-modal-overlay" id="productModal">
     <div class="product-modal-content">
       <button class="product-modal-close" onclick="closeProductModal()">&times;</button>
-      <img class="product-modal-img" id="productModalImg" src="" alt="" />
+      <img class="product-modal-img" id="productModalImg" src="" alt="" onclick="openLightbox(this.src, this.alt)" />
       <div class="product-modal-info">
         <div class="modal-category" id="productModalCategory"></div>
         <h2 id="productModalTitle"></h2>
@@ -678,14 +750,14 @@
   <div class="assistant-bot">
     <div class="bot-window" id="botWindow">
       <div class="bot-header">
-        <img src="https://i.postimg.cc/6pfHTBnb/764881288-122114354949313702-6698520272344866024-n.webp" style="width:30px; height:30px; border-radius:50%; border:1px solid var(--brand-gold);" alt="Bot">
-        <div>
-          <h4>Heritage Assistant</h4>
-          <p id="botStatus">Online • Typically replies instantly</p>
+        <img src="https://i.postimg.cc/6pfHTBnb/764881288-122114354949313702-6698520272344866024-n.webp" class="bot-avatar" alt="Bot">
+        <div class="bot-header-info">
+          <h4>Heritage Interiors</h4>
+          <p><span class="online-dot"></span> <span id="botStatus">Online • Typically replies in under 2 min</span></p>
         </div>
       </div>
       <div class="bot-body" id="botBody">
-        <div class="bot-message" id="botGreeting">👋 Hello! I'm the Heritage Assistant. How can I help you today?</div>
+        <div class="bot-message" id="botGreeting">👋 Hello! I'm the Heritage Assistant. How can I help you today?<span class="msg-time" id="botGreetingTime"></span></div>
         <div class="bot-options" id="botOptions">
           <button class="bot-option-btn" onclick="botReply('pricing')">💰 How much is delivery?</button>
           <button class="bot-option-btn" onclick="botReply('custom')">🛠️ Can I customize the wood?</button>
@@ -777,7 +849,7 @@
       localStorage.setItem('heritage_location', locId);
       document.getElementById('locationModal').style.display = 'none';
       document.getElementById('currentLocationName').innerText = currentLocation.name;
-      document.getElementById('botStatus').innerText = `Online • ${currentLocation.contactName}`;
+      document.getElementById('botStatus').innerText = `Online • ${currentLocation.contactName} • Replies in under 2 min`;
       document.getElementById('footerWhatsAppLink').href = `https://wa.me/${currentLocation.whatsapp}`;
       
       // Clear cart if location changes
@@ -811,7 +883,7 @@
 
       grid.innerHTML = locFiltered.map(item => `
         <article class="product-card" onclick="openProductModal('${item.id}')">
-          <div class="product-img-wrapper">
+          <div class="product-img-wrapper" onclick="event.stopPropagation(); openLightbox('${item.image}', '${item.name}')">
             <img src="${item.image}" alt="${item.name}" class="product-img" loading="lazy" />
           </div>
           <div class="product-info">
@@ -1010,43 +1082,103 @@
       });
     });
 
+    // --- WHATSAPP-STYLE BOT ---
     const botWindow = document.getElementById('botWindow');
     const botBody = document.getElementById('botBody');
-    function toggleBot() { botWindow.classList.toggle('active'); }
+    const botGreetingTime = document.getElementById('botGreetingTime');
 
+    function formatBotTime() {
+      const now = new Date();
+      return now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+    botGreetingTime.innerText = formatBotTime();
+
+    function toggleBot() {
+      botWindow.classList.toggle('active');
+      if (botWindow.classList.contains('active')) {
+        botBody.scrollTop = botBody.scrollHeight;
+      }
+    }
+
+    // Add a user message bubble, then show typing indicator, then bot reply
     function botReply(type) {
       if (!currentLocation) { showLocationModal(); return; }
-      document.getElementById('botOptions').style.display = 'none'; 
-      let reply = "";
-      let showHumanBtn = false;
 
-      if (type === 'pricing') {
-        reply = `Delivery fees within ${currentLocation.name} depend on your exact location. Chat with our ${currentLocation.name} team.`;
-        showHumanBtn = true;
-      } else if (type === 'custom') {
-        reply = "Yes! We can customize wood stains (Mahogany, Oak, Walnut) and fabrics. Mention your preference when you chat with us.";
-        showHumanBtn = true;
-      } else if (type === 'human') {
-        window.open(`https://wa.me/${currentLocation.whatsapp}?text=Hello%20Heritage%20Interiors%2C%20I%20have%20a%20question.`, '_blank');
-        return;
-      }
+      // Hide initial options
+      const optionsEl = document.getElementById('botOptions');
+      if (optionsEl) optionsEl.style.display = 'none';
 
-      const msgDiv = document.createElement('div');
-      msgDiv.className = 'bot-message';
-      msgDiv.innerText = reply;
-      botBody.appendChild(msgDiv);
+      // Map type to user message text
+      const userTextMap = {
+        'pricing': 'How much is delivery?',
+        'custom': 'Can I customize the wood?',
+        'human': 'I want to talk to a human'
+      };
 
-      if (showHumanBtn) {
-        const waBtn = document.createElement('a');
-        waBtn.href = `https://wa.me/${currentLocation.whatsapp}?text=Hello%20Heritage%20Interiors%2C%20I%20was%20chatting%20with%20your%20assistant.`;
-        waBtn.target = '_blank';
-        waBtn.className = 'wa-btn';
-        waBtn.style.marginTop = '10px';
-        waBtn.style.width = '100%';
-        waBtn.innerText = `💬 Chat with ${currentLocation.contactName}`;
-        botBody.appendChild(waBtn);
-      }
+      // Append user bubble
+      const userBubble = document.createElement('div');
+      userBubble.className = 'bot-message user-bubble';
+      userBubble.innerHTML = `${userTextMap[type] || ''}<span class="msg-time">${formatBotTime()}</span>`;
+      botBody.appendChild(userBubble);
       botBody.scrollTop = botBody.scrollHeight;
+
+      // Show typing indicator
+      const typingEl = document.createElement('div');
+      typingEl.className = 'bot-typing';
+      typingEl.innerHTML = '<span></span><span></span><span></span>';
+      botBody.appendChild(typingEl);
+      botBody.scrollTop = botBody.scrollHeight;
+
+      // Simulate real-time response delay
+      const delay = 900 + Math.random() * 700;
+
+      setTimeout(() => {
+        typingEl.remove();
+
+        let reply = "";
+        let showHumanBtn = false;
+
+        if (type === 'pricing') {
+          reply = `Delivery fees within ${currentLocation.name} depend on your exact location. Our ${currentLocation.contactName} can confirm the exact fee for you.`;
+          showHumanBtn = true;
+        } else if (type === 'custom') {
+          reply = "Yes! We can customize wood stains (Mahogany, Oak, Walnut) and fabrics. Mention your preference when you chat with us.";
+          showHumanBtn = true;
+        } else if (type === 'human') {
+          // Open WhatsApp directly
+          window.open(`https://wa.me/${currentLocation.whatsapp}?text=Hello%20Heritage%20Interiors%2C%20I%20have%20a%20question.`, '_blank');
+          const humanBubble = document.createElement('div');
+          humanBubble.className = 'bot-message';
+          humanBubble.innerHTML = `Connecting you to our ${currentLocation.contactName} on WhatsApp...<span class="msg-time">${formatBotTime()}</span>`;
+          botBody.appendChild(humanBubble);
+          botBody.scrollTop = botBody.scrollHeight;
+          return;
+        }
+
+        const msgDiv = document.createElement('div');
+        msgDiv.className = 'bot-message';
+        msgDiv.innerHTML = `${reply}<span class="msg-time">${formatBotTime()}</span>`;
+        botBody.appendChild(msgDiv);
+
+        if (showHumanBtn) {
+          const waBtn = document.createElement('a');
+          waBtn.href = `https://wa.me/${currentLocation.whatsapp}?text=Hello%20Heritage%20Interiors%2C%20I%20was%20chatting%20with%20your%20assistant.`;
+          waBtn.target = '_blank';
+          waBtn.className = 'wa-btn';
+          waBtn.style.marginTop = '10px';
+          waBtn.style.width = '100%';
+          waBtn.innerText = `💬 Chat with ${currentLocation.contactName}`;
+          botBody.appendChild(waBtn);
+        }
+
+        // Re-show options so user can ask more
+        if (optionsEl) {
+          optionsEl.style.display = 'flex';
+          botBody.appendChild(optionsEl);
+        }
+
+        botBody.scrollTop = botBody.scrollHeight;
+      }, delay);
     }
 
     init();
